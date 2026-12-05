@@ -9,6 +9,8 @@ import { asset, fixture, tituloId, user } from "../helpers";
 import * as U from "../../src/modules/playback/application/use-cases";
 import { ownedMongo } from "../support/containers";
 import { rateLimit } from "../../src/modules/playback/infrastructure/adapters";
+import { consumeNextEvent } from "../../src/modules/playback/infrastructure/consume-outbox";
+import { requestContext } from "../../src/shared/observability";
 let owned: Awaited<ReturnType<typeof ownedMongo>>;
 let db: Awaited<ReturnType<typeof ownedMongo>>["db"];
 let r: ReturnType<typeof repositories>, unit: MongoUnitOfWork;
@@ -20,7 +22,13 @@ beforeAll(async () => {
   await initializeMongo(db);
 });
 beforeEach(async () => {
-  for (const name of ["media_assets", "playback_sessions", "playback_progress", "outbox_events"])
+  for (const name of [
+    "media_assets",
+    "playback_sessions",
+    "playback_progress",
+    "outbox_events",
+    "playback_event_totals",
+  ])
     await db.collection(name).deleteMany({});
   await r.assets.insert(structuredClone(asset));
 });
@@ -49,6 +57,35 @@ describe("Real MongoDB replica set", () => {
     );
     expect(await db.collection("playback_sessions").countDocuments()).toBe(0);
     expect(await db.collection("playback_progress").countDocuments()).toBe(0);
+  });
+  it("keeps events queued on consumer failure and counts each event once across consumers", async () => {
+    const f = fixture();
+    f.d.repositories = r;
+    f.d.unit = unit;
+    const correlationId = randomUUID();
+    const starts = `${tituloId}:PLAYBACK_STARTED`;
+    const totals = db.collection<{ _id: string; total: number }>("playback_event_totals");
+    await requestContext.run(correlationId, () =>
+      new U.StartPlaybackSession(f.d).execute(user, tituloId),
+    );
+    await totals.insertOne({ _id: starts, total: "invalid" as unknown as number });
+    await expect(consumeNextEvent(owned.client, db)).rejects.toThrow();
+    const outbox = db.collection("outbox_events");
+    const pending = await outbox.findOne({ correlationId });
+    expect(pending).toMatchObject({ eventType: "PLAYBACK_STARTED", deliveryStatus: "PENDING" });
+    await totals.deleteOne({ _id: starts });
+    const consumed = await Promise.all([
+      consumeNextEvent(owned.client, db),
+      consumeNextEvent(owned.client, db),
+    ]);
+    expect(consumed.filter(Boolean)).toHaveLength(1);
+    expect(await outbox.findOne({ correlationId })).toMatchObject({
+      eventId: pending?.eventId,
+      deliveryStatus: "DELIVERED",
+      deliveredAt: expect.any(Date),
+    });
+    expect(await totals.findOne({ _id: starts })).toEqual({ _id: starts, total: 1 });
+    expect(await consumeNextEvent(owned.client, db)).toBeNull();
   });
   it("serializes progress and persists completion only once under concurrency", async () => {
     const f = fixture();

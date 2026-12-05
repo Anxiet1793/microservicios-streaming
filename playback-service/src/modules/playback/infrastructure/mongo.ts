@@ -1,4 +1,5 @@
 import type { MongoClient, ClientSession, Db } from "mongodb";
+import { requestContext } from "../../../shared/observability";
 import type { ConsolidatedProgress, MediaAsset, PlaybackEvent, Session } from "../domain/model";
 import type {
   EventPublisher,
@@ -109,11 +110,20 @@ export class MongoOutboxRepository implements OutboxRepository {
     private session?: ClientSession,
   ) {}
   async insert(value: PlaybackEvent) {
+    const correlationId = requestContext.getStore();
     await this.db
-      .collection<PlaybackEvent>("outbox_events")
-      .insertOne({ ...value }, { session: this.session });
+      .collection<StoredPlaybackEvent>("outbox_events")
+      .insertOne(
+        { ...value, ...(correlationId ? { correlationId } : {}) },
+        { session: this.session },
+      );
   }
 }
+export type StoredPlaybackEvent = Omit<PlaybackEvent, "deliveryStatus"> & {
+  deliveryStatus: "PENDING" | "DELIVERED";
+  correlationId?: string;
+  deliveredAt?: Date;
+};
 export class OutboxEventPublisher implements EventPublisher {
   async publish(event: PlaybackEvent, outbox: OutboxRepository) {
     await outbox.insert(event);
@@ -230,6 +240,8 @@ export async function initializeMongo(db: Db) {
         version: { enum: [1] },
         occurredAt: { bsonType: "date" },
         deliveryStatus: { enum: ["PENDING", "DELIVERED"] },
+        correlationId: { bsonType: "string" },
+        deliveredAt: { bsonType: "date" },
       },
     },
     rate_limit_buckets: {

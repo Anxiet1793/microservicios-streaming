@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { PlaybackError } from "../../src/modules/playback/domain/model";
 import { admin, asset, fixture, tituloId, user } from "../helpers";
 import { storageConfig } from "../support/containers";
+import { HttpCatalogGateway } from "../../src/modules/playback/infrastructure/adapters";
 const injected = vi.hoisted(() => ({ value: {} as unknown, failure: false, limit: vi.fn() }));
 vi.mock("../../src/bootstrap/container", () => ({
   container: () => {
@@ -113,6 +114,46 @@ describe("Actual Playback Route Handlers with controlled identity/repository por
     expect((await (await call(continuing.GET)).json()).data[0].progress.positionSeconds).toBe(30);
     expect((await call(complete.POST, "POST", undefined, undefined, params)).status).toBe(200);
     expect((await (await call(history.GET)).json()).data[0].completed).toBe(true);
+  });
+  it("propagates correlation to Catalog and preserves the cause of a missing title", async () => {
+    const correlationId = randomUUID();
+    f.d.catalog = new HttpCatalogGateway("http://catalog.test");
+    const outbound: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
+      outbound.push(new Headers(init?.headers).get("x-correlation-id") ?? "");
+      return new Response(null, { status: 404 });
+    });
+    const responses = await Promise.all([
+      call(
+        start.POST,
+        "POST",
+        { tituloId },
+        {
+          Authorization: "Bearer test-identity",
+          "x-correlation-id": correlationId,
+        },
+      ),
+      call(
+        start.POST,
+        "POST",
+        { tituloId },
+        {
+          Authorization: "Bearer test-identity",
+          "x-correlation-id": "invalid",
+        },
+      ),
+    ]);
+    const [first, second] = responses;
+    expect(first!.headers.get("x-correlation-id")).toBe(correlationId);
+    const regenerated = second!.headers.get("x-correlation-id");
+    expect(regenerated).toBe(second!.headers.get("x-request-id"));
+    expect(regenerated).toMatch(/^[0-9a-f-]{36}$/);
+    expect(outbound).toEqual(expect.arrayContaining([correlationId, regenerated]));
+    for (const response of responses) {
+      expect(response.status).toBe(404);
+      expect(await response.json()).toMatchObject({ error: { code: "TITLE_NOT_FOUND" } });
+    }
+    expect(f.events).toHaveLength(0);
   });
   it("rejects caller identity injection, invalid positions and malformed route IDs", async () => {
     expect((await call(start.POST, "POST", { tituloId, userId: admin.userId })).status).toBe(400);

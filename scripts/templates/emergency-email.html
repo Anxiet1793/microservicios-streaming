@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro de emergencia · NEVARO</title>
+  </head>
+  <body style="margin: 0; background: #eef2f7; color: #1e293b; font-family: Arial, sans-serif">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="center" style="padding: 24px 10px">
+          <table
+            role="presentation"
+            width="100%"
+            cellspacing="0"
+            cellpadding="0"
+            style="
+              max-width: 600px;
+              background: #ffffff;
+              border: 1px solid #dbe3ef;
+              border-radius: 16px;
+            "
+          >
+            <tr>
+              <td
+                style="
+                  background: #172554;
+                  color: #ffffff;
+                  padding: 24px;
+                  border-radius: 15px 15px 0 0;
+                "
+              >
+                <div
+                  style="font-size: 13px; font-weight: bold; letter-spacing: 1px; color: #c7d2fe"
+                >
+                  NEVARO · SIMULACRO
+                </div>
+                <h1 style="margin: 8px 0; font-size: 26px; line-height: 1.2">
+                  Apagado preventivo de Users
+                </h1>
+                <div style="font-size: 14px; color: #dbeafe">{{date}}</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 22px 20px; font-size: 15px; line-height: 1.55">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellspacing="4"
+                  cellpadding="9"
+                  style="text-align: center; font-size: 13px"
+                >
+                  <tr>
+                    <td width="33%" bgcolor="#ecfdf5" style="border-radius: 8px; color: #065f46">
+                      <strong style="font-size: 22px">{{ok}}</strong><br />HTTP 200
+                    </td>
+                    <td width="33%" bgcolor="#fff7ed" style="border-radius: 8px; color: #9a3412">
+                      <strong style="font-size: 22px">{{cut}}</strong><br />Solicitud de corte
+                    </td>
+                    <td width="33%" bgcolor="#eef2ff" style="border-radius: 8px; color: #3730a3">
+                      <strong style="font-size: 22px">{{cancelled}}</strong><br />Canceladas
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin: 16px 0">{{summary}}</p>
+                <p style="margin: 8px 0"><strong>Causa probable</strong><br />{{cause}}</p>
+                <p style="margin: 8px 0"><strong>Impacto observado</strong><br />{{impact}}</p>
+                <h2 style="margin: 22px 0 3px; font-size: 19px; color: #172554">
+                  Cómo actuar ante una alerta real
+                </h2>
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellspacing="0"
+                  cellpadding="0"
+                  style="font-size: 14px; line-height: 1.5"
+                >
+                  {{actions}}
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 16px 20px;
+                  background: #f8fafc;
+                  font-size: 12px;
+                  color: #475569;
+                  border-radius: 0 0 15px 15px;
+                  overflow-wrap: anywhere;
+                "
+              >
+                <strong>Ejecución</strong> {{id}}<br />
+                {{route}} · Sonda TCP {{probe}}<br />
+                <strong>Análisis</strong> {{source}}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

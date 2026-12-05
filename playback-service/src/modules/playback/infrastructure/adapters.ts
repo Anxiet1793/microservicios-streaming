@@ -5,17 +5,27 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 import { z } from "zod";
 import type { Db } from "mongodb";
 import type { Config } from "../../../shared/config";
+import { requestContext } from "../../../shared/observability";
 import type { CatalogGateway, Identity, MediaStorage } from "../application/ports";
 import { fail, identifier, PlaybackError } from "../domain/model";
 
 export class HttpCatalogGateway implements CatalogGateway {
   constructor(private baseUrl: string) {}
   async get(tituloId: string) {
+    const correlationId = requestContext.getStore();
+    const started = Date.now();
+    let statusCode: number | null = null;
     try {
       const response = await fetch(
         `${this.baseUrl}/api/v1/catalog/${encodeURIComponent(tituloId)}`,
-        { signal: AbortSignal.timeout(4000), redirect: "error", cache: "no-store" },
+        {
+          headers: correlationId ? { "x-correlation-id": correlationId } : {},
+          signal: AbortSignal.timeout(4000),
+          redirect: "error",
+          cache: "no-store",
+        },
       );
+      statusCode = response.status;
       if (response.status === 404) fail("TITLE_NOT_FOUND");
       if (!response.ok) fail("CATALOG_SERVICE_UNAVAILABLE");
       const data = z
@@ -34,6 +44,21 @@ export class HttpCatalogGateway implements CatalogGateway {
     } catch (error) {
       if (error instanceof PlaybackError) throw error;
       fail("CATALOG_SERVICE_UNAVAILABLE");
+    } finally {
+      if (correlationId)
+        console.info(
+          JSON.stringify({
+            timestamp: new Date().toISOString(),
+            service: "playback-service",
+            event: "upstream_response",
+            correlationId,
+            targetService: "CATALOG",
+            endpoint: "/api/v1/catalog/:tituloId",
+            method: "GET",
+            statusCode,
+            durationMs: Date.now() - started,
+          }),
+        );
     }
   }
 }

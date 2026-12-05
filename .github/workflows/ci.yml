@@ -117,6 +117,9 @@ jobs:
           mkdir -p .verification
           docker compose up --build --detach --wait --wait-timeout 300 > .verification/stack-up.log 2>&1
           node --env-file=.env scripts/smoke-test.mjs | tee .verification/stack-smoke.log
+      - name: Verify gateway, asynchronous events and distributed diagnosis
+        working-directory: .
+        run: npm run audit:distributed
       - name: Run Bruno demo against real root stack and clean its media
         id: api-demo
         working-directory: .
@@ -138,7 +141,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: root-stack-${{ github.run_attempt }}
-          path: .verification/stack-*.log
+          path: |
+            .verification/stack-*.log
+            .verification/stack-distributed.json
           include-hidden-files: true
           retention-days: 7
           if-no-files-found: warn

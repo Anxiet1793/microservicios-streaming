@@ -1,0 +1,8 @@
+# Extensión opcional de la raíz: solo agrega archivos de fixtures al contenedor seeder.
+services:
+  stack-seed:
+    environment:
+      FRONTEND_PUBLIC_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      DEMO_CATALOG_FILE: /testing-data/catalogo_peliculas.json
+    volumes:
+      - ./catalog-service/examples:/testing-data:ro

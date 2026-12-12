@@ -3,6 +3,7 @@ import { z } from "zod";
 import { config } from "../../../../lib/server/config";
 import { currentUser, login, logout, authorized } from "../../../../lib/server/session";
 import { ServiceError, upstream } from "../../../../lib/server/http";
+import { requestContext } from "../../../../lib/server/observability";
 import { catalog, compose, title } from "../../../../lib/server/catalog";
 import type { Pagination, Reference } from "../../../../lib/models";
 export const runtime = "nodejs";
@@ -278,8 +279,9 @@ async function handle(request: Request, context: Context) {
   const started = Date.now(),
     requestId = randomUUID();
   let response: Response;
+  let errorCode: string | undefined;
   try {
-    response = await dispatch(request, context);
+    response = await requestContext.run(requestId, () => dispatch(request, context));
   } catch (error) {
     const status =
         error instanceof z.ZodError ? 400 : error instanceof ServiceError ? error.status : 503,
@@ -289,18 +291,25 @@ async function handle(request: Request, context: Context) {
           : error instanceof ServiceError
             ? error.code
             : "SERVICE_UNAVAILABLE";
+    errorCode = code;
     response = Response.json({ error: { code, requestId } }, { status });
     if (error instanceof ServiceError && error.retryAfter && /^\d+$/.test(error.retryAfter))
       response.headers.set("Retry-After", error.retryAfter);
   }
   response.headers.set("Cache-Control", "no-store");
   response.headers.set("X-Request-Id", requestId);
+  response.headers.set("X-Correlation-Id", requestId);
   console.info(
     JSON.stringify({
       service: "nevaro",
+      timestamp: new Date().toISOString(),
+      event: "http_request",
+      endpoint: "/api/bff/[...path]",
       operation: request.method,
       status: response.status,
+      errorCode,
       requestId,
+      correlationId: requestId,
       durationMs: Date.now() - started,
     }),
   );

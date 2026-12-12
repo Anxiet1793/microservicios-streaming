@@ -6,3 +6,5 @@
 *.ico binary
 *.mp4 binary
 *.zip binary
+docs/quality/admin-navigation/*.log binary
+docs/quality/universidad/*.log binary

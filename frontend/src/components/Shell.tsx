@@ -1,7 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, Compass, Bookmark, UserRound, Search, LogOut, ArrowUpRight } from "lucide-react";
+import {
+  Home,
+  Compass,
+  Bookmark,
+  UserRound,
+  Search,
+  LogOut,
+  ArrowUpRight,
+  ShieldCheck,
+  UploadCloud,
+} from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Brand } from "./ui";
@@ -14,6 +24,7 @@ const nav = [
   { href: "/my-list", label: "Mi Lista", Icon: Bookmark },
   { href: "/profile", label: "Perfil", Icon: UserRound },
 ];
+const adminNav = { href: "/admin/content", label: "Administración", Icon: ShieldCheck };
 export function Shell({
   user,
   children,
@@ -28,6 +39,9 @@ export function Shell({
     query = useQueryClient();
   const [pending, setPending] = useState(false),
     [error, setError] = useState("");
+  const isAdmin = user.role === "ADMIN";
+  const desktopNav = isAdmin ? [...nav.slice(0, 3), adminNav] : nav.slice(0, 3);
+  const mobileNav = isAdmin ? [...nav, adminNav] : nav;
   async function leave() {
     setPending(true);
     try {
@@ -48,11 +62,15 @@ export function Shell({
       <header className={s.header}>
         <Brand />
         <nav aria-label="Principal" className={s.desktop}>
-          {nav.slice(0, 3).map((item) => (
+          {desktopNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              aria-current={path === item.href ? "page" : undefined}
+              aria-current={
+                path === item.href || (item === adminNav && path.startsWith("/admin"))
+                  ? "page"
+                  : undefined
+              }
             >
               {item.label}
             </Link>
@@ -65,6 +83,12 @@ export function Shell({
           </label>
           <input id="global-search" name="q" maxLength={100} placeholder="Buscar una historia" />
         </form>
+        {isAdmin && (
+          <Link href="/admin/upload" className={s.adminUpload} aria-label="Subir video">
+            <UploadCloud size={18} aria-hidden="true" />
+            <span>Subir video</span>
+          </Link>
+        )}
         <Link href="/profile" className={s.account}>
           <span className={s.avatar}>{user.profile.displayName.slice(0, 1).toUpperCase()}</span>
           <span>{user.profile.displayName}</span>
@@ -99,11 +123,15 @@ export function Shell({
         <span>Un proyecto de streaming académico.</span>
       </footer>
       <nav aria-label="Navegación móvil" className={s.bottom}>
-        {nav.map((item) => (
+        {mobileNav.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            aria-current={path === item.href ? "page" : undefined}
+            aria-current={
+              path === item.href || (item === adminNav && path.startsWith("/admin"))
+                ? "page"
+                : undefined
+            }
           >
             <item.Icon size={20} />
             {item.label}

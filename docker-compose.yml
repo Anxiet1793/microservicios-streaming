@@ -19,9 +19,12 @@ x-catalog-environment: &catalog-environment
   JWT_ISSUER: ${JWT_ISSUER:-users-service}
   JWT_AUDIENCE: ${JWT_AUDIENCE:-streaming-services}
 
-x-playback-environment: &playback-environment
+x-playback-mongo: &playback-mongo
   MONGODB_URI: mongodb://playback-mongodb:27017/?replicaSet=rs0
   MONGODB_DATABASE: playback_service
+
+x-playback-environment: &playback-environment
+  <<: *playback-mongo
   MINIO_ENDPOINT: minio
   MINIO_PORT: "9000"
   MINIO_USE_SSL: "false"
@@ -213,6 +216,18 @@ services:
       minio: { condition: service_healthy }
       users-service: { condition: service_healthy }
       catalog-service: { condition: service_healthy }
+
+  playback-events:
+    image: ${COMPOSE_PROJECT_NAME:-nevaro}-playback:local
+    pull_policy: never
+    init: true
+    environment: *playback-mongo
+    command: [node, dist/consume-outbox.mjs]
+    networks: [playback-data]
+    restart: unless-stopped
+    healthcheck: { disable: true }
+    depends_on:
+      playback-init: { condition: service_completed_successfully }
 
   redis:
     image: redis:7.4-alpine

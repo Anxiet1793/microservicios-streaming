@@ -103,6 +103,11 @@ export function route(
       method,
       async (request: Request, context: Context) => {
         const requestId = randomUUID();
+        const supplied = request.headers.get("x-correlation-id") ?? "";
+        const correlationId =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(supplied)
+            ? supplied
+            : requestId;
         const start = performance.now();
         let response: Response;
         try {
@@ -135,13 +140,17 @@ export function route(
             response.headers.set("retry-after", String(error.retryAfter));
         }
         response.headers.set("x-request-id", requestId);
+        response.headers.set("x-correlation-id", correlationId);
         response.headers.set("cache-control", "no-store");
         response.headers.set("x-content-type-options", "nosniff");
         console.info(
           JSON.stringify({
             level: "info",
+            timestamp: new Date().toISOString(),
+            service: "users-service",
             event: "http_request",
             requestId,
+            correlationId,
             endpoint: path,
             method,
             statusCode: response.status,

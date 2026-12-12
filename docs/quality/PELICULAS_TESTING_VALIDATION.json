@@ -1,0 +1,197 @@
+{
+  "fecha_local": "2026-10-23",
+  "zona": "America/Lima",
+  "fecha_registro_utc": "2026-10-24T00:36:34.553290+00:00",
+  "fixture": {
+    "movies": 16,
+    "zod": "PASS",
+    "domain": "PASS",
+    "initialStatus": "REGISTRADO",
+    "localImages": 32,
+    "publicJsonIdentical": true,
+    "databaseWrites": 0
+  },
+  "svg_xml": {
+    "cantidad": 32,
+    "estado": "PASS"
+  },
+  "exportaciones_png": {
+    "cantidad": 33,
+    "dimensiones_posters": "600x900",
+    "dimensiones_fondos": "1600x900",
+    "mosaico": "1280x1936",
+    "estado": "Decodificadas por sharp durante exportación; revisión visual del mosaico PASS"
+  },
+  "http": {
+    "galeria": 200,
+    "elementos_en_galeria": 16,
+    "json_igual_al_archivo": true,
+    "imagenes": [
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/ultima-luz-de-nacar.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/ultima-luz-de-nacar.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/ciudad-olvido-lluvia.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/ciudad-olvido-lluvia.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/duermen-las-mareas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/duermen-las-mareas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/catorce-minutos-abril.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/catorce-minutos-abril.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/jardin-de-las-horas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/jardin-de-las-horas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/nadie-llama-icaro.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/nadie-llama-icaro.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/cartografos-del-silencio.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/cartografos-del-silencio.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/domingos-de-valentina.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/domingos-de-valentina.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/frecuencia-cero.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/frecuencia-cero.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/hotel-luciernagas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/hotel-luciernagas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/manual-perder-norte.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/manual-perder-norte.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/aves-de-cristal.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/aves-de-cristal.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/archivo-de-las-olas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/archivo-de-las-olas.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/noche-puerto-ambar.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/noche-puerto-ambar.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/memoria-del-hielo.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/memoria-del-hielo.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/posters/despiertan-los-volcanes.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      {
+        "url": "http://localhost:8080/testing/peliculas/fondos/despiertan-los-volcanes.svg",
+        "status": 200,
+        "contentType": "image/svg+xml"
+      }
+    ]
+  },
+  "build_frontend_host": "PASS; npm run build, incluida comprobación TypeScript",
+  "build_y_arranque_docker": "PASS; docker compose up --build --detach --no-deps frontend",
+  "format": "PASS; Prettier en los archivos nuevos de código, HTML, JSON y documentación",
+  "secret_scan": "PASS; current=[]; scripts/security/scan_secrets.py sin --history",
+  "alcance": "Solo fixtures y recursos estáticos. No se ejecutó la suite completa de negocio de nuevo ni se importaron/publicaron películas."
+}

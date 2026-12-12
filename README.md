@@ -224,3 +224,15 @@ docker compose down --volumes
 No se ejecuta ese borrado desde stack:down ni automáticamente después de un fallo.
 
 Si un puerto está ocupado, cambiarlo en `.env` y ajustar los orígenes; no detener otros stacks para liberar puertos automáticamente. Si MinIO tarda en su primer build, observar el progreso de Go. Si falla un init/seed, revisar el servicio concreto y su configuración antes de reiniciar. Para comprobar la sintaxis sin imprimir secretos, utilizar `docker compose config --quiet`; la variante sin --quiet muestra los ENV resueltos y debe tratarse como información sensible.
+
+## 9. Catálogo ficticio y explicación para exposición
+
+El [catálogo de la demo](catalog-service/examples/catalogo_peliculas.json) incluye 55 fichas con [sus pósteres](frontend/public/posters/). `INICIAR_EN_LA_U.ps1` carga y publica las fichas mediante la API ADMIN. Todas reproducen el mismo clip sintético de 12 segundos. El [arranque y la carga manual](LEEME_UNIVERSIDAD.md) describen ambos flujos.
+
+Las [16 fichas ficticias](catalog-service/examples/peliculas.testing.json) siguen disponibles para pruebas. El [simulacro de emergencia](docs/quality/SIMULACRO_EMERGENCIA.md) usa Kuraka Mail como servicio de envío con una configuración privada del proyecto.
+
+Para preparar la defensa, ver [la explicación general y las preguntas técnicas](docs/EXPLICACION_PARA_EL_PROFE.md): distingue decisiones, costos y límites reales del MVP.
+
+## 10. Llevar el proyecto a la universidad
+
+Con Docker Desktop en modo Linux e Internet, el lanzador [INICIAR_EN_LA_U.ps1](INICIAR_EN_LA_U.ps1) genera secretos nuevos, construye el stack y prepara la demo sin necesitar Node instalado en Windows. Ver [LEEME_UNIVERSIDAD.md](LEEME_UNIVERSIDAD.md) para extracción, cuentas, puertos, smoke y detención con persistencia. La extensión docker-compose.universidad.yml solo agrega los fixtures al seeder; los Compose individuales se conservan.

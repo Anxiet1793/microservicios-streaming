@@ -12,6 +12,8 @@
     "stack:logs": "node scripts/stack.mjs logs",
     "stack:seed": "node scripts/stack.mjs seed",
     "smoke": "node --env-file-if-exists=.env scripts/smoke-test.mjs",
+    "audit:distributed": "node --env-file-if-exists=.env scripts/verify-distributed.mjs",
+    "drill:emergency": "node --env-file-if-exists=.env.emergency.local scripts/emergency-drill.mjs",
     "test": "node --test scripts/tests/*.test.mjs",
     "api:install": "npm ci --prefix api/bruno --no-audit --no-fund",
     "api:setup": "node scripts/api-collection.mjs setup",

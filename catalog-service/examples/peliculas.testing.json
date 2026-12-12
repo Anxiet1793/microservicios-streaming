@@ -1,0 +1,372 @@
+{
+  "items": [
+    {
+      "importKey": "nevaro:testing:peliculas:v1:ultima-luz-de-nacar",
+      "typeId": 1,
+      "ficha": {
+        "title": "Última luz de Nácar",
+        "originalTitle": "The Last Light of Nacar",
+        "synopsis": "Cuando la última estrella de su sistema comienza a apagarse, una cartógrafa recibe una señal de una ciudad que desapareció hace cien años. Para encontrarla deberá decidir qué recuerdos está dispuesta a dejar en la oscuridad.",
+        "releaseYear": 2026,
+        "durationMinutes": 118,
+        "genres": [1, 2],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Elena Salvatierra",
+        "cast": ["Lía Corvalán", "Dante Mistral", "Nora Belmar"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/ultima-luz-de-nacar.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/ultima-luz-de-nacar.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000101",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:ciudad-olvido-lluvia",
+      "typeId": 1,
+      "ficha": {
+        "title": "La ciudad que olvidó la lluvia",
+        "originalTitle": "A City Without Rain",
+        "synopsis": "En una metrópolis donde no llueve desde hace veinte años, una archivista encuentra fotografías tomadas mañana. Cada imagen anuncia una desaparición y la siguiente muestra la ventana de su propia casa.",
+        "releaseYear": 2025,
+        "durationMinutes": 109,
+        "genres": [6, 12],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Darío Valcárcel",
+        "cast": ["Alma Rivasol", "Iván Cárdena", "Vera Silván"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/ciudad-olvido-lluvia.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/ciudad-olvido-lluvia.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000102",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000102"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:duermen-las-mareas",
+      "typeId": 1,
+      "ficha": {
+        "title": "Donde duermen las mareas",
+        "originalTitle": "Where the Tides Sleep",
+        "synopsis": "Dos hermanos regresan a un puerto imaginario para vender el faro de su infancia. Una libreta escondida entre sus paredes los obliga a reconstruir la historia que su familia decidió olvidar.",
+        "releaseYear": 2024,
+        "durationMinutes": 102,
+        "genres": [2, 12],
+        "languages": [1, 10],
+        "ageRatingId": 3,
+        "director": "Maia Alborada",
+        "cast": ["Inés Aramayo", "Bruno Altamar", "Celia Rosedal"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/duermen-las-mareas.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/duermen-las-mareas.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000103",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000103"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:catorce-minutos-abril",
+      "typeId": 1,
+      "ficha": {
+        "title": "Catorce minutos de abril",
+        "originalTitle": "Fourteen Minutes in April",
+        "synopsis": "Una conductora de tranvía y un ilustrador coinciden cada día durante catorce minutos. Cuando la ruta está a punto de desaparecer, organizan una despedida que transforma a todo el barrio.",
+        "releaseYear": 2026,
+        "durationMinutes": 94,
+        "genres": [3, 8],
+        "languages": [1, 3],
+        "ageRatingId": 3,
+        "director": "Valeria Niebla",
+        "cast": ["Abril Monteverde", "Leo Valduna", "Fabiola Viento"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/catorce-minutos-abril.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/catorce-minutos-abril.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000104",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000104"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:jardin-de-las-horas",
+      "typeId": 1,
+      "ficha": {
+        "title": "El jardín de las horas",
+        "originalTitle": "The Garden of Hours",
+        "synopsis": "Una aprendiz de relojera descubre un jardín donde florecen los minutos perdidos. Cuando alguien empieza a cosecharlos, deberá atravesar estaciones imposibles para devolverle el tiempo a su pueblo.",
+        "releaseYear": 2025,
+        "durationMinutes": 121,
+        "genres": [11, 5],
+        "languages": [1, 2],
+        "ageRatingId": 3,
+        "director": "Nicolás Brumario",
+        "cast": ["Mara Lucerna", "Eloy Castañal", "Sira Bellor"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/jardin-de-las-horas.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/jardin-de-las-horas.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000105",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000105"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:nadie-llama-icaro",
+      "typeId": 1,
+      "ficha": {
+        "title": "Nadie llama desde Ícaro",
+        "originalTitle": "No Calls from Icarus",
+        "synopsis": "La única operadora de una estación orbital recibe una llamada con su propia voz pidiendo que no abra la esclusa. El registro indica que la conversación ocurrió dentro de seis horas.",
+        "releaseYear": 2026,
+        "durationMinutes": 116,
+        "genres": [1, 6],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Teo Arrecife",
+        "cast": ["Iria Castell", "Milo Aranda", "Ada Noval"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/nadie-llama-icaro.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/nadie-llama-icaro.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000106",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000106"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:cartografos-del-silencio",
+      "typeId": 1,
+      "ficha": {
+        "title": "Cartógrafos del silencio",
+        "originalTitle": "Cartographers of Silence",
+        "synopsis": "Una geógrafa y su padre recorren una cordillera ficticia para registrar un idioma que solo se transmite mediante silbidos. El viaje termina convirtiéndose en el mapa de todo lo que nunca se dijeron.",
+        "releaseYear": 2023,
+        "durationMinutes": 112,
+        "genres": [5, 2],
+        "languages": [1, 10],
+        "ageRatingId": 3,
+        "director": "Amaru Delviento",
+        "cast": ["Nina Valceda", "Gael Ventisca", "Elian Ladera"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/cartografos-del-silencio.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/cartografos-del-silencio.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000107",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000107"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:domingos-de-valentina",
+      "typeId": 1,
+      "ficha": {
+        "title": "Los domingos de Valentina",
+        "originalTitle": "Valentina's Sundays",
+        "synopsis": "Una niña convierte la lavandería de su abuela en un pequeño cine de barrio. Para salvarla de una venta inesperada, los vecinos tendrán que contar la película más importante de sus propias vidas.",
+        "releaseYear": 2024,
+        "durationMinutes": 97,
+        "genres": [2, 13],
+        "languages": [1],
+        "ageRatingId": 2,
+        "director": "Lucía Campoluz",
+        "cast": ["Violeta Almendra", "Tomás Veranil", "Mica Limonero"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/domingos-de-valentina.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/domingos-de-valentina.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000108",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000108"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:frecuencia-cero",
+      "typeId": 1,
+      "ficha": {
+        "title": "Frecuencia cero",
+        "originalTitle": "Zero Frequency",
+        "synopsis": "Una productora musical que dejó de escuchar compone a partir de las vibraciones de una ciudad nocturna. Una radio clandestina empieza a transmitir su obra antes de que esté terminada.",
+        "releaseYear": 2025,
+        "durationMinutes": 106,
+        "genres": [15, 2],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Renzo Nuvial",
+        "cast": ["Zoe Arenil", "Ciro Fontemar", "Lara Sonoral"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/frecuencia-cero.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/frecuencia-cero.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000109",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000109"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:hotel-luciernagas",
+      "typeId": 1,
+      "ficha": {
+        "title": "El hotel de las luciérnagas",
+        "originalTitle": "The Firefly Hotel",
+        "synopsis": "Un restaurador llega a un hotel cerrado donde cada habitación conserva la última noche de un huésped. Para salir antes del amanecer, tendrá que averiguar qué recuerdo encendió su propia ventana.",
+        "releaseYear": 2022,
+        "durationMinutes": 103,
+        "genres": [7, 12],
+        "languages": [1, 4],
+        "ageRatingId": 5,
+        "director": "Olivia Umbría",
+        "cast": ["Selma Vaurel", "Dariel Olmeda", "Eva Penumbra"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/hotel-luciernagas.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/hotel-luciernagas.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000110",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000110"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:manual-perder-norte",
+      "typeId": 1,
+      "ficha": {
+        "title": "Manual para perder el norte",
+        "originalTitle": "How to Lose Your North",
+        "synopsis": "Tres desconocidos alquilan por error la misma furgoneta y deciden compartir un viaje sin destino. Un mapa dibujado en una servilleta los conduce a un festival que dejó de existir hace treinta años.",
+        "releaseYear": 2026,
+        "durationMinutes": 91,
+        "genres": [3, 5],
+        "languages": [1, 3],
+        "ageRatingId": 3,
+        "director": "Mateo Vagar",
+        "cast": ["Luna Tiravento", "Nico Ramalejo", "Sara Travesía"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/manual-perder-norte.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/manual-perder-norte.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000111",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000111"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:aves-de-cristal",
+      "typeId": 1,
+      "ficha": {
+        "title": "Las aves de cristal",
+        "originalTitle": "The Crystal Birds",
+        "synopsis": "En un archipiélago suspendido sobre las nubes, una joven reparadora descubre un ave de cristal incapaz de cantar. Juntas emprenden un viaje para encontrar la tormenta que guarda su voz.",
+        "releaseYear": 2025,
+        "durationMinutes": 88,
+        "genres": [9, 11, 13],
+        "languages": [1, 7],
+        "ageRatingId": 2,
+        "director": "Cora Estelina",
+        "cast": ["Mina Azular", "Bastián Cuarzo", "Ema Celeste"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/aves-de-cristal.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/aves-de-cristal.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000112",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000112"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:archivo-de-las-olas",
+      "typeId": 1,
+      "ficha": {
+        "title": "El archivo de las olas",
+        "originalTitle": "The Archive of Waves",
+        "synopsis": "Falso documental ambientado en una isla inventada cuyos habitantes conservan sonidos del océano en botellas. Una recolectora busca la grabación de una playa que ya no aparece en los mapas.",
+        "releaseYear": 2024,
+        "durationMinutes": 83,
+        "genres": [10, 5],
+        "languages": [1, 10],
+        "ageRatingId": 1,
+        "director": "Aina Marabierta",
+        "cast": ["Noa Salcedal", "Ulises Coralino"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/archivo-de-las-olas.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/archivo-de-las-olas.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000113",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000113"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:noche-puerto-ambar",
+      "typeId": 1,
+      "ficha": {
+        "title": "Una noche en Puerto Ámbar",
+        "originalTitle": "A Night in Amber Harbour",
+        "synopsis": "En un puerto ficticio de los años treinta, una pianista y un mensajero disponen de una sola noche para entregar una carta que podría impedir la demolición del teatro de la ciudad.",
+        "releaseYear": 2023,
+        "durationMinutes": 114,
+        "genres": [8, 14, 2],
+        "languages": [1, 6],
+        "ageRatingId": 4,
+        "director": "Simón Aurel",
+        "cast": ["Amalia Lucent", "Damián Portoluz", "Clara Navea"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/noche-puerto-ambar.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/noche-puerto-ambar.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000114",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000114"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:memoria-del-hielo",
+      "typeId": 1,
+      "ficha": {
+        "title": "La memoria del hielo",
+        "originalTitle": "The Memory of Ice",
+        "synopsis": "Una expedición encuentra un glaciar que reproduce recuerdos de personas que todavía no han nacido. Una científica reconoce a una niña que la llama por un nombre que nunca utilizó.",
+        "releaseYear": 2026,
+        "durationMinutes": 127,
+        "genres": [1, 5],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Abril Ventural",
+        "cast": ["Ariela Fronda", "Danel Invernal", "Nora Borelia"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/memoria-del-hielo.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/memoria-del-hielo.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000115",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000115"
+      }
+    },
+    {
+      "importKey": "nevaro:testing:peliculas:v1:despiertan-los-volcanes",
+      "typeId": 1,
+      "ficha": {
+        "title": "Cuando despiertan los volcanes",
+        "originalTitle": "When Volcanoes Wake",
+        "synopsis": "Una brigadista y un fotógrafo cruzan una ciudad volcánica inventada para evacuar el último observatorio habitado. El desastre expone el secreto que llevaba años separando a sus familias.",
+        "releaseYear": 2025,
+        "durationMinutes": 119,
+        "genres": [4, 2],
+        "languages": [1, 2],
+        "ageRatingId": 4,
+        "director": "Ivo Cenizal",
+        "cast": ["Vera Caldén", "Sandro Magmar", "Alina Terral"],
+        "posterUrl": "http://localhost:8080/testing/peliculas/posters/despiertan-los-volcanes.svg",
+        "backdropUrl": "http://localhost:8080/testing/peliculas/fondos/despiertan-los-volcanes.svg"
+      },
+      "playbackReference": {
+        "providerId": 1,
+        "assetId": "ast_00000000-0000-4000-8000-000000000116",
+        "manifestKey": "asset:ast_00000000-0000-4000-8000-000000000116"
+      }
+    }
+  ]
+}

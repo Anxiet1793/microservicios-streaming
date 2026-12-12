@@ -16,7 +16,7 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "dev:setup": "node --import tsx scripts/setup-dev.ts",
     "db:init": "node --env-file-if-exists=.env --import tsx scripts/init.ts",
-    "build:scripts": "esbuild scripts/init.ts --bundle --platform=node --target=node24 --format=esm --external:mongodb --external:minio --external:busboy --outfile=dist/init.mjs",
+    "build:scripts": "esbuild scripts/init.ts scripts/consume-outbox.ts --bundle --platform=node --target=node24 --format=esm --external:mongodb --external:minio --external:busboy --outdir=dist --out-extension:.js=.mjs",
     "docs:check": "node --import tsx scripts/verify-openapi.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run docs:check && npm run build && npm run build:scripts",
     "test:e2e": "node --import tsx scripts/verify-docker.ts",

@@ -42,12 +42,19 @@ export async function handleRequest(
   action: () => Promise<Response>,
 ): Promise<Response> {
   const requestId = randomUUID();
+  const supplied = request.headers.get("x-correlation-id") ?? "";
+  const correlationId =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(supplied)
+      ? supplied
+      : requestId;
   const started = performance.now();
   let response: Response;
+  let errorCode: string | undefined;
   try {
     response = await action();
   } catch (error) {
     const safe = publicError(error);
+    errorCode = safe.code;
     response = Response.json(
       {
         error: {
@@ -61,11 +68,14 @@ export async function handleRequest(
     );
   }
   response.headers.set("x-request-id", requestId);
+  response.headers.set("x-correlation-id", correlationId);
   if (response.status === 401) response.headers.set("www-authenticate", "Bearer");
   response.headers.set("cache-control", "no-store");
   response.headers.set("x-content-type-options", "nosniff");
   logRequest({
     requestId,
+    correlationId,
+    errorCode,
     endpoint,
     method: request.method,
     statusCode: response.status,

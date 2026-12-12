@@ -1,0 +1,48 @@
+{
+  "fecha_local": "2026-10-24",
+  "zona": "America/Lima",
+  "resultado": "PASS",
+  "problemas_corregidos": [
+    "Acceso ADMIN disponible solamente dentro de Perfil: ahora visible en la cabecera y navegación móvil.",
+    "JSON de 16 películas creado pero ausente en el catálogo local: importado y publicado por APIs con un asset sintético real.",
+    "Cabecera desbordada a 1024px tras agregar accesos: breakpoints ajustados y verificados."
+  ],
+  "catalogo": {
+    "publicados": 19,
+    "fichas_ficticias_con_miniaturas": 16,
+    "existentes_conservados": 3,
+    "clip": "Las 16 fichas comparten el MP4 sintético de 12 segundos."
+  },
+  "tests": {
+    "comando": "npm test -- tests/component/session.test.tsx tests/component/admin.test.tsx",
+    "passed": 19,
+    "failed": 0,
+    "incluye": "Visibilidad USER/ADMIN, navegación, logout, perfil y controles de subida."
+  },
+  "lint": "npm run lint: exit 0",
+  "build": "Docker Compose reconstruyó y arrancó frontend; compilación y TypeScript PASS.",
+  "browser": {
+    "herramienta": "Playwright CLI y Chrome efímero, sin grabar storageState ni compartir credenciales",
+    "responsive_ancho_px": [1440, 1024, 768, 390],
+    "sin_desbordamiento": true,
+    "miniaturas_home_decodificadas": 12,
+    "fondo_home_decodificado": true,
+    "enlace_subir_video": "Click desde cabecera -> /admin/upload; formulario MP4 visible.",
+    "screenshots": ["home-admin-catalog.png", "home-admin-mobile.png", "admin-upload.png"]
+  },
+  "actualizacion_sobre_zip_20261023": [
+    {
+      "archivo": "frontend/src/components/Shell.tsx",
+      "sha256": "eb4622903f7e0f2eb9ca5fa990c2c9269d66163dfebb7e7170f3c6b5de54d57e"
+    },
+    {
+      "archivo": "frontend/src/components/shell.module.css",
+      "sha256": "699500b30d7aadda09007e05b4bf8b936d934d21798a167b4157a473f2996090"
+    },
+    {
+      "archivo": "frontend/tests/component/session.test.tsx",
+      "sha256": "cb219fd27f30326c452764c305e3d1da82b8b4c310e6b51d3cff3b2386e54d7c"
+    }
+  ],
+  "alcance": "Validación actual de frontend y datos locales. El despliegue con bases nuevas del 23/10 se conserva como antecedente; no se volvió a ejecutar toda la batería backend o CI remoto."
+}

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { container } from "../../../../bootstrap/container";
+import { correlationIdFor, requestContext } from "../../../../shared/observability";
 import { fail, identifier, PlaybackError } from "../../domain/model";
 import * as useCases from "../../application/use-cases";
 import { rateLimit } from "../../infrastructure/adapters";
@@ -28,15 +29,17 @@ const statuses: Record<string, number> = {
 export function handle(action: string, handler: Handler): Handler {
   return async (request, context) => {
     const requestId = randomUUID(),
+      correlationId = correlationIdFor(request, requestId),
       started = Date.now();
     let response: Response;
+    let errorCode: string | undefined;
     let allowedOrigin: string | undefined;
     try {
       const c = container();
       allowedOrigin = c.config.APP_ORIGIN;
       const origin = request.headers.get("origin");
       if (origin && origin !== c.config.APP_ORIGIN) fail("FORBIDDEN");
-      response = await handler(request, context);
+      response = await requestContext.run(correlationId, () => handler(request, context));
     } catch (error) {
       const code =
         error instanceof z.ZodError
@@ -44,6 +47,7 @@ export function handle(action: string, handler: Handler): Handler {
           : error instanceof PlaybackError
             ? error.code
             : "INTERNAL_SERVER_ERROR";
+      errorCode = code;
       response = Response.json(
         {
           error: {
@@ -58,6 +62,7 @@ export function handle(action: string, handler: Handler): Handler {
     response.headers.set("Cache-Control", "no-store");
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("X-Request-Id", requestId);
+    response.headers.set("X-Correlation-Id", correlationId);
     const origin = request.headers.get("origin");
     if (origin && origin === allowedOrigin) {
       response.headers.set("Access-Control-Allow-Origin", origin);
@@ -66,9 +71,14 @@ export function handle(action: string, handler: Handler): Handler {
     console.log(
       JSON.stringify({
         level: response.status >= 500 ? "error" : "info",
+        timestamp: new Date().toISOString(),
         service: "playback-service",
+        event: "http_request",
         action,
         requestId,
+        correlationId,
+        errorCode,
+        method: request.method,
         status: response.status,
         durationMs: Date.now() - started,
       }),

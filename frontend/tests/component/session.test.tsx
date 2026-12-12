@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { Shell } from "../../src/components/Shell";
 import { Profile } from "../../src/features/profile/Profile";
 import { mount, deferred } from "../support/render";
@@ -17,6 +17,32 @@ beforeEach(() => {
   navigation.replace.mockClear();
   navigation.refresh.mockClear();
 });
+it.each(["USER", "ADMIN"] as const)(
+  "main navigation exposes upload and administration only for %s when appropriate",
+  (role) => {
+    mount(<Shell user={{ ...user, role }}>Inicio</Shell>);
+    const principal = within(screen.getByRole("navigation", { name: "Principal" }));
+    const mobile = within(screen.getByRole("navigation", { name: "Navegación móvil" }));
+    if (role === "ADMIN") {
+      expect(principal.getByRole("link", { name: "Administración" })).toHaveAttribute(
+        "href",
+        "/admin/content",
+      );
+      expect(mobile.getByRole("link", { name: "Administración" })).toHaveAttribute(
+        "href",
+        "/admin/content",
+      );
+      expect(screen.getByRole("link", { name: "Subir video" })).toHaveAttribute(
+        "href",
+        "/admin/upload",
+      );
+    } else {
+      expect(principal.queryByRole("link", { name: "Administración" })).toBeNull();
+      expect(mobile.queryByRole("link", { name: "Administración" })).toBeNull();
+      expect(screen.queryByRole("link", { name: "Subir video" })).toBeNull();
+    }
+  },
+);
 it.each([true, false])("logout clears private cached data, revoked=%s", async (revoked) => {
   vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ revoked }));
   const { client } = mount(<Shell user={user}>Contenido privado</Shell>);

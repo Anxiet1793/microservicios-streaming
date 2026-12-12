@@ -61,6 +61,13 @@ services:
     ports: ["127.0.0.1:3002:3002"]
     depends_on:
       playback-init: { condition: service_completed_successfully }
+  playback-events:
+    <<: *app
+    command: [node, dist/consume-outbox.mjs]
+    restart: unless-stopped
+    healthcheck: { disable: true }
+    depends_on:
+      playback-init: { condition: service_completed_successfully }
 volumes:
   playback_mongo_data:
   playback_minio_data:

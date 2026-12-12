@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="19" failures="0" errors="0" time="0.8653484">
+    <testsuite name="tests/component/admin.test.tsx" timestamp="2026-10-24T06:43:30.473Z" hostname="Samuel" tests="10" failures="0" errors="0" skipped="0" time="0.3575626">
+        <testcase classname="tests/component/admin.test.tsx" name="upload route checks USER before rendering the form" time="0.0140465">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="upload route checks ADMIN before rendering the form" time="0.1031205">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="streams MP4, exposes upload progress and confirms asset metadata" time="0.0560325">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="reports uncertain upload after onerror without automatically retrying" time="0.0186571">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="reports uncertain upload after ontimeout without automatically retrying" time="0.0143841">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="reports uncertain upload after onabort without automatically retrying" time="0.0186928">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="shows a controlled API upload error" time="0.0169943">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="rejects a non MP4 before starting a network transfer" time="0.011265">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="retains a stable import key after a rejected ficha and publishes without uploading twice" time="0.0811583">
+        </testcase>
+        <testcase classname="tests/component/admin.test.tsx" name="editor preserves noneditable catalog metadata while clearing blank artwork URLs" time="0.0220392">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/component/session.test.tsx" timestamp="2026-10-24T06:43:30.476Z" hostname="Samuel" tests="9" failures="0" errors="0" skipped="0" time="0.5077858">
+        <testcase classname="tests/component/session.test.tsx" name="main navigation exposes upload and administration only for USER when appropriate" time="0.1392209">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="main navigation exposes upload and administration only for ADMIN when appropriate" time="0.044283">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="logout clears private cached data, revoked=true" time="0.0866969">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="logout clears private cached data, revoked=false" time="0.0758752">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="failed logout retains session, reports failure and enables retry" time="0.0348922">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="profile presents administration only to USER when appropriate" time="0.0229166">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="profile presents administration only to ADMIN when appropriate" time="0.0188421">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="profile patches editable fields, exposes loading and reports success" time="0.06616">
+        </testcase>
+        <testcase classname="tests/component/session.test.tsx" name="password change clears cache and returns to login only after confirmation" time="0.017742">
+        </testcase>
+    </testsuite>
+</testsuites>

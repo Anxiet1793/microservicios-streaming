@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NÉVARO · Colección ficticia de testing</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #090e16;
+        color: #f5efe5;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1440px;
+        margin: auto;
+        padding: 56px 40px;
+      }
+      header {
+        border-bottom: 1px solid #ffffff24;
+        padding-bottom: 36px;
+        margin-bottom: 36px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: #efc779;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 66px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        max-width: 800px;
+        margin: 22px 0;
+      }
+      header p {
+        color: #a7b0c0;
+        max-width: 760px;
+      }
+      a {
+        color: #eac683;
+        text-underline-offset: 5px;
+      }
+      nav {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin: 24px 0 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+      }
+      article img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 7px;
+        border: 1px solid #ffffff1c;
+        box-shadow: 0 18px 45px #0006;
+      }
+      .info {
+        padding: 20px 0;
+      }
+      .number {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #d3b37d;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.25;
+        margin: 10px 0;
+      }
+      .meta {
+        font-size: 12px;
+        color: #e4c78d;
+      }
+      .info p:not(.meta) {
+        color: #a7b0c0;
+        font-size: 13px;
+      }
+      .info a {
+        font-size: 12px;
+      }
+      footer {
+        border-top: 1px solid #ffffff24;
+        margin-top: 24px;
+        padding-top: 24px;
+        color: #98a5b9;
+        font-size: 12px;
+      }
+      @media (max-width: 1020px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 32px 20px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+        }
+        .info p:not(.meta) {
+          display: none;
+        }
+      }
+      @media (max-width: 380px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="eyebrow">NÉVARO / LABORATORIO VISUAL</span>
+        <h1>Historias inventadas.<br />Un catálogo con identidad.</h1>
+        <p>
+          16 películas ficticias, 16 pósteres y 16 fondos originales para probar fichas, filtros y
+          composición visual. Esta es una galería de fixtures; no representa registros importados ni
+          ofrece reproducción. Los videos referenciados en el JSON no existen.
+        </p>
+        <nav>
+          <a href="peliculas.testing.json" download>Descargar JSON</a
+          ><a href="mosaico.png">Ver lámina de pósteres</a>
+        </nav>
+      </header>
+      <section class="grid" aria-label="Películas ficticias">
+        <article>
+          <img
+            src="posters/ultima-luz-de-nacar.svg"
+            alt="Póster ilustrado de Última luz de Nácar"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">01 / 2026</span>
+            <h2>Última luz de Nácar</h2>
+            <p class="meta">Ciencia ficción · Drama · 118 min</p>
+            <p>
+              Cuando la última estrella de su sistema comienza a apagarse, una cartógrafa recibe una
+              señal de una ciudad que desapareció hace cien años. Para encontrarla deberá decidir
+              qué recuerdos está dispuesta a dejar en la oscuridad.
+            </p>
+            <a href="fondos/ultima-luz-de-nacar.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/ciudad-olvido-lluvia.svg"
+            alt="Póster ilustrado de La ciudad que olvidó la lluvia"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">02 / 2025</span>
+            <h2>La ciudad que olvidó la lluvia</h2>
+            <p class="meta">Suspenso · Misterio · 109 min</p>
+            <p>
+              En una metrópolis donde no llueve desde hace veinte años, una archivista encuentra
+              fotografías tomadas mañana. Cada imagen anuncia una desaparición y la siguiente
+              muestra la ventana de su propia casa.
+            </p>
+            <a href="fondos/ciudad-olvido-lluvia.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/duermen-las-mareas.svg"
+            alt="Póster ilustrado de Donde duermen las mareas"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">03 / 2024</span>
+            <h2>Donde duermen las mareas</h2>
+            <p class="meta">Drama · Misterio · 102 min</p>
+            <p>
+              Dos hermanos regresan a un puerto imaginario para vender el faro de su infancia. Una
+              libreta escondida entre sus paredes los obliga a reconstruir la historia que su
+              familia decidió olvidar.
+            </p>
+            <a href="fondos/duermen-las-mareas.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/catorce-minutos-abril.svg"
+            alt="Póster ilustrado de Catorce minutos de abril"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">04 / 2026</span>
+            <h2>Catorce minutos de abril</h2>
+            <p class="meta">Comedia · Romance · 94 min</p>
+            <p>
+              Una conductora de tranvía y un ilustrador coinciden cada día durante catorce minutos.
+              Cuando la ruta está a punto de desaparecer, organizan una despedida que transforma a
+              todo el barrio.
+            </p>
+            <a href="fondos/catorce-minutos-abril.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/jardin-de-las-horas.svg"
+            alt="Póster ilustrado de El jardín de las horas"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">05 / 2025</span>
+            <h2>El jardín de las horas</h2>
+            <p class="meta">Fantasía · Aventura · 121 min</p>
+            <p>
+              Una aprendiz de relojera descubre un jardín donde florecen los minutos perdidos.
+              Cuando alguien empieza a cosecharlos, deberá atravesar estaciones imposibles para
+              devolverle el tiempo a su pueblo.
+            </p>
+            <a href="fondos/jardin-de-las-horas.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/nadie-llama-icaro.svg"
+            alt="Póster ilustrado de Nadie llama desde Ícaro"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">06 / 2026</span>
+            <h2>Nadie llama desde Ícaro</h2>
+            <p class="meta">Ciencia ficción · Suspenso · 116 min</p>
+            <p>
+              La única operadora de una estación orbital recibe una llamada con su propia voz
+              pidiendo que no abra la esclusa. El registro indica que la conversación ocurrió dentro
+              de seis horas.
+            </p>
+            <a href="fondos/nadie-llama-icaro.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/cartografos-del-silencio.svg"
+            alt="Póster ilustrado de Cartógrafos del silencio"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">07 / 2023</span>
+            <h2>Cartógrafos del silencio</h2>
+            <p class="meta">Aventura · Drama · 112 min</p>
+            <p>
+              Una geógrafa y su padre recorren una cordillera ficticia para registrar un idioma que
+              solo se transmite mediante silbidos. El viaje termina convirtiéndose en el mapa de
+              todo lo que nunca se dijeron.
+            </p>
+            <a href="fondos/cartografos-del-silencio.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/domingos-de-valentina.svg"
+            alt="Póster ilustrado de Los domingos de Valentina"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">08 / 2024</span>
+            <h2>Los domingos de Valentina</h2>
+            <p class="meta">Drama · Familiar · 97 min</p>
+            <p>
+              Una niña convierte la lavandería de su abuela en un pequeño cine de barrio. Para
+              salvarla de una venta inesperada, los vecinos tendrán que contar la película más
+              importante de sus propias vidas.
+            </p>
+            <a href="fondos/domingos-de-valentina.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/frecuencia-cero.svg"
+            alt="Póster ilustrado de Frecuencia cero"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">09 / 2025</span>
+            <h2>Frecuencia cero</h2>
+            <p class="meta">Música · Drama · 106 min</p>
+            <p>
+              Una productora musical que dejó de escuchar compone a partir de las vibraciones de una
+              ciudad nocturna. Una radio clandestina empieza a transmitir su obra antes de que esté
+              terminada.
+            </p>
+            <a href="fondos/frecuencia-cero.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/hotel-luciernagas.svg"
+            alt="Póster ilustrado de El hotel de las luciérnagas"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">10 / 2022</span>
+            <h2>El hotel de las luciérnagas</h2>
+            <p class="meta">Terror · Misterio · 103 min</p>
+            <p>
+              Un restaurador llega a un hotel cerrado donde cada habitación conserva la última noche
+              de un huésped. Para salir antes del amanecer, tendrá que averiguar qué recuerdo
+              encendió su propia ventana.
+            </p>
+            <a href="fondos/hotel-luciernagas.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/manual-perder-norte.svg"
+            alt="Póster ilustrado de Manual para perder el norte"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">11 / 2026</span>
+            <h2>Manual para perder el norte</h2>
+            <p class="meta">Comedia · Aventura · 91 min</p>
+            <p>
+              Tres desconocidos alquilan por error la misma furgoneta y deciden compartir un viaje
+              sin destino. Un mapa dibujado en una servilleta los conduce a un festival que dejó de
+              existir hace treinta años.
+            </p>
+            <a href="fondos/manual-perder-norte.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/aves-de-cristal.svg"
+            alt="Póster ilustrado de Las aves de cristal"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">12 / 2025</span>
+            <h2>Las aves de cristal</h2>
+            <p class="meta">Animación · Fantasía · Familiar · 88 min</p>
+            <p>
+              En un archipiélago suspendido sobre las nubes, una joven reparadora descubre un ave de
+              cristal incapaz de cantar. Juntas emprenden un viaje para encontrar la tormenta que
+              guarda su voz.
+            </p>
+            <a href="fondos/aves-de-cristal.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/archivo-de-las-olas.svg"
+            alt="Póster ilustrado de El archivo de las olas"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">13 / 2024</span>
+            <h2>El archivo de las olas</h2>
+            <p class="meta">Documental ficticio · Aventura · 83 min</p>
+            <p>
+              Falso documental ambientado en una isla inventada cuyos habitantes conservan sonidos
+              del océano en botellas. Una recolectora busca la grabación de una playa que ya no
+              aparece en los mapas.
+            </p>
+            <a href="fondos/archivo-de-las-olas.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/noche-puerto-ambar.svg"
+            alt="Póster ilustrado de Una noche en Puerto Ámbar"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">14 / 2023</span>
+            <h2>Una noche en Puerto Ámbar</h2>
+            <p class="meta">Romance · Histórico · Drama · 114 min</p>
+            <p>
+              En un puerto ficticio de los años treinta, una pianista y un mensajero disponen de una
+              sola noche para entregar una carta que podría impedir la demolición del teatro de la
+              ciudad.
+            </p>
+            <a href="fondos/noche-puerto-ambar.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/memoria-del-hielo.svg"
+            alt="Póster ilustrado de La memoria del hielo"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">15 / 2026</span>
+            <h2>La memoria del hielo</h2>
+            <p class="meta">Ciencia ficción · Aventura · 127 min</p>
+            <p>
+              Una expedición encuentra un glaciar que reproduce recuerdos de personas que todavía no
+              han nacido. Una científica reconoce a una niña que la llama por un nombre que nunca
+              utilizó.
+            </p>
+            <a href="fondos/memoria-del-hielo.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+        <article>
+          <img
+            src="posters/despiertan-los-volcanes.svg"
+            alt="Póster ilustrado de Cuando despiertan los volcanes"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div class="info">
+            <span class="number">16 / 2025</span>
+            <h2>Cuando despiertan los volcanes</h2>
+            <p class="meta">Acción · Drama · 119 min</p>
+            <p>
+              Una brigadista y un fotógrafo cruzan una ciudad volcánica inventada para evacuar el
+              último observatorio habitado. El desastre expone el secreto que llevaba años separando
+              a sus familias.
+            </p>
+            <a href="fondos/despiertan-los-volcanes.svg">Abrir fondo horizontal ↗</a>
+          </div>
+        </article>
+      </section>
+      <footer>
+        Material gráfico vectorial original generado para este proyecto. Sin fotografías remotas,
+        sin actores reales y sin dependencia de servicios de imágenes. Sin datos personales ni
+        credenciales.
+      </footer>
+    </main>
+  </body>
+</html>

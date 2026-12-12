@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { analyzeEmergency, localEmergencyAnalysis } from "../lib/emergency-analysis.mjs";
 import { renderEmergencyEmail } from "../lib/emergency-email.mjs";
-import { buildEmergencyMessage } from "../lib/notify-emergency.mjs";
 
 const evidence = {
   id: "simulacro-pruebas",
@@ -17,7 +16,7 @@ const evidence = {
 const { fuente, motivo, ...analysis } = localEmergencyAnalysis(evidence, "Gemini sin configurar");
 const env = {
   NEVARO_DRILL_GEMINI_API_KEY: "demo-key",
-  NEVARO_DRILL_SMTP_APP_PASSWORD: "local-only",
+  KURAKA_MAIL_TOKEN: "only.local",
 };
 const geminiJson = (value) =>
   Response.json({
@@ -31,7 +30,7 @@ test("requests strict Gemini JSON and promotes only a validated response", async
       assert.match(url, /^https:\/\/generativelanguage\.googleapis\.com\//);
       assert.equal(request.headers["x-goog-api-key"], "demo-key");
       assert.equal(request.redirect, "error");
-      assert.ok(!request.body.includes("local-only"));
+      assert.ok(!request.body.includes("only.local"));
       const payload = JSON.parse(request.body);
       assert.equal(payload.generationConfig.responseMimeType, "application/json");
       assert.equal(payload.generationConfig.responseJsonSchema.additionalProperties, false);
@@ -57,7 +56,7 @@ test("rejects incomplete Gemini JSON and redacts provider response errors", asyn
   );
 });
 
-test("escapes Gemini text in HTML and creates MIME alternatives", async () => {
+test("escapes Gemini text in the HTML preview and preserves the plain-text manifest", async () => {
   const untrusted = "<img src=x onerror=alert(1)>";
   const message = await renderEmergencyEmail(evidence, { ...analysis, fuente, resumen: untrusted });
   assert.ok(message.html.includes("&lt;img src=x onerror=alert(1)&gt;"));
@@ -67,13 +66,5 @@ test("escapes Gemini text in HTML and creates MIME alternatives", async () => {
     message.text,
     /800 respuestas HTTP 200 · corte en la solicitud 801 · 199 canceladas/,
   );
-  const mime = buildEmergencyMessage("demo@example.test", "NEVARO", message);
-  const boundary = /boundary="([^"]+)"/.exec(mime)[1];
-  const parts = mime.split(`--${boundary}`);
-  const plain = parts[1].split("\r\n\r\n")[1];
-  const html = parts[2].split("\r\n\r\n")[1];
-  assert.ok(parts[1].includes("Content-Type: text/plain"));
-  assert.ok(parts[2].includes("Content-Type: text/html"));
-  assert.equal(Buffer.from(plain, "base64").toString(), message.text);
-  assert.equal(Buffer.from(html, "base64").toString(), message.html);
+  assert.ok(message.text.includes(untrusted));
 });

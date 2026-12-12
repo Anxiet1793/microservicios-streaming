@@ -5,14 +5,16 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createConnection } from "node:net";
 import { fileURLToPath } from "node:url";
 import { endpoint, limit, alarmCode } from "./lib/emergency-drill-target.mjs";
-import { notifyEmergency } from "./lib/notify-emergency.mjs";
+import { mailIdPattern } from "./lib/kuraka-mail.mjs";
+import { notifyEmergency, retryEmergencyEmail } from "./lib/notify-emergency.mjs";
 import { analyzeEmergency, localEmergencyAnalysis } from "./lib/emergency-analysis.mjs";
 import { renderEmergencyEmail } from "./lib/emergency-email.mjs";
 
 const planned = 1000;
 const concurrency = 8;
+const runFolder = (id) => new URL(`../.verification/emergency/${id}/`, import.meta.url);
 const runId = randomUUID();
-const folder = new URL(`../.verification/emergency/${runId}/`, import.meta.url);
+const folder = runFolder(runId);
 const reportFile = new URL("informe-simulacro-nevaro.md", folder);
 const manifestFile = new URL("manifiesto-emergencia-nevaro.txt", folder);
 const htmlFile = new URL("manifiesto-emergencia-nevaro.html", folder);
@@ -62,7 +64,7 @@ async function sendRequest(port, expectedStatus) {
 
 async function drill() {
   const env = Object.fromEntries(
-    Object.entries(process.env).filter(([name]) => !name.startsWith("NEVARO_DRILL_")),
+    Object.entries(process.env).filter(([name]) => !/^(?:NEVARO_DRILL_|KURAKA_MAIL_)/i.test(name)),
   );
   env.NEXT_TELEMETRY_DISABLED = "1";
   const child = fork(fileURLToPath(new URL("./lib/emergency-drill-target.mjs", import.meta.url)), {
@@ -168,79 +170,93 @@ function renderReport(error, notification, analysis) {
           "",
         ]
       : []),
-    `Estado del envío directo por SMTP: ${notification}.`,
+    `Registro en Kuraka Mail. ${notification}.`,
     "",
   ].join("\n");
 }
 
-await mkdir(folder, { recursive: true });
-let failure;
-let analysis;
-let notification = "sin configurar";
+async function runDrill() {
+  await mkdir(folder, { recursive: true, mode: 0o700 });
+  let failure;
+  let analysis;
+  let notification = "sin configurar";
+  try {
+    await drill();
+  } catch (error) {
+    failure = error;
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+  await writeFile(reportFile, renderReport(failure, notification), "utf8");
+  if (!failure) {
+    const evidence = {
+      id: runId,
+      ambiente: "simulacro local aislado",
+      servicio: "Users",
+      ruta: `GET ${endpoint}`,
+      umbral: limit,
+      solicitudDeCorte: limit + 1,
+      programadas: planned,
+      enviadas: state.launched,
+      http200: state.codes[200],
+      http503: state.codes[503],
+      canceladas: planned - state.launched,
+      alarma: alarmCode,
+      alarmaUtc: state.triggeredAt,
+      cierreUtc: state.closedAt,
+      sonda: state.probe,
+    };
+    try {
+      analysis = await analyzeEmergency(evidence);
+    } catch (error) {
+      analysis = localEmergencyAnalysis(evidence, error.message);
+      if (process.env.NEVARO_DRILL_GEMINI_API_KEY) process.exitCode = 1;
+    }
+    const message = await renderEmergencyEmail(evidence, analysis);
+    await Promise.all([
+      writeFile(
+        analysisFile,
+        JSON.stringify({ evidencia: evidence, analisis: analysis }, null, 2) + "\n",
+        "utf8",
+      ),
+      writeFile(manifestFile, message.text + "\n", "utf8"),
+      writeFile(htmlFile, message.html, "utf8"),
+    ]);
+    try {
+      const receipt = await notifyEmergency(folder, runId, subject, message);
+      if (receipt) notification = `${receipt.status} · ID ${receipt.id}`;
+    } catch (error) {
+      notification = error.message;
+      process.exitCode = 1;
+    }
+    await writeFile(reportFile, renderReport(failure, notification, analysis), "utf8");
+  }
+  console.log(
+    JSON.stringify({
+      runId,
+      successful: !failure,
+      planned,
+      launched: state.launched,
+      codes: state.codes,
+      probe: state.probe,
+      notification,
+      analysisSource: analysis?.fuente,
+      geminiStatus: analysis?.motivo,
+      report: fileURLToPath(reportFile),
+      manifest: failure ? null : fileURLToPath(manifestFile),
+      html: failure ? null : fileURLToPath(htmlFile),
+      analysis: failure ? null : fileURLToPath(analysisFile),
+    }),
+  );
+}
+
+const args = process.argv.slice(2);
 try {
-  await drill();
+  if (!args.length) await runDrill();
+  else if (args.length === 2 && args[0] === "--reintentar-correo" && mailIdPattern.test(args[1]))
+    console.log(JSON.stringify(await retryEmergencyEmail(runFolder(args[1]), args[1])));
+  else throw new Error("Uso: npm run drill:emergency [-- --reintentar-correo <id-del-simulacro>]");
 } catch (error) {
-  failure = error;
   console.error(error.message);
   process.exitCode = 1;
 }
-await writeFile(reportFile, renderReport(failure, notification), "utf8");
-if (!failure) {
-  const evidence = {
-    id: runId,
-    ambiente: "simulacro local aislado",
-    servicio: "Users",
-    ruta: `GET ${endpoint}`,
-    umbral: limit,
-    solicitudDeCorte: limit + 1,
-    programadas: planned,
-    enviadas: state.launched,
-    http200: state.codes[200],
-    http503: state.codes[503],
-    canceladas: planned - state.launched,
-    alarma: alarmCode,
-    alarmaUtc: state.triggeredAt,
-    cierreUtc: state.closedAt,
-    sonda: state.probe,
-  };
-  try {
-    analysis = await analyzeEmergency(evidence);
-  } catch (error) {
-    analysis = localEmergencyAnalysis(evidence, error.message);
-    if (process.env.NEVARO_DRILL_GEMINI_API_KEY) process.exitCode = 1;
-  }
-  const message = await renderEmergencyEmail(evidence, analysis);
-  await Promise.all([
-    writeFile(
-      analysisFile,
-      JSON.stringify({ evidencia: evidence, analisis: analysis }, null, 2) + "\n",
-      "utf8",
-    ),
-    writeFile(manifestFile, message.text + "\n", "utf8"),
-    writeFile(htmlFile, message.html, "utf8"),
-  ]);
-  try {
-    notification = notifyEmergency(folder, subject, message);
-  } catch (error) {
-    notification = error.message;
-    process.exitCode = 1;
-  }
-  await writeFile(reportFile, renderReport(failure, notification, analysis), "utf8");
-}
-console.log(
-  JSON.stringify({
-    runId,
-    successful: !failure,
-    planned,
-    launched: state.launched,
-    codes: state.codes,
-    probe: state.probe,
-    notification,
-    analysisSource: analysis?.fuente,
-    geminiStatus: analysis?.motivo,
-    report: fileURLToPath(reportFile),
-    manifest: failure ? null : fileURLToPath(manifestFile),
-    html: failure ? null : fileURLToPath(htmlFile),
-    analysis: failure ? null : fileURLToPath(analysisFile),
-  }),
-);

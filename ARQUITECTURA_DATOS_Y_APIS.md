@@ -388,7 +388,7 @@ Playback valida algoritmo `RS256`, `issuer=users-service`, `audience=streaming-s
 
 ## 8. Puesta en marcha y conectividad local
 
-Cada carpeta tiene su propio `docker-compose.yml`; no existe un Compose raíz que levante todo el sistema. Orden recomendado:
+El `docker-compose.yml` de la raíz levanta el sistema completo. La demo universitaria agrega el catálogo y los pósteres con el [lanzador de la universidad](LEEME_UNIVERSIDAD.md). Si desarrollas con los archivos Compose individuales, sigue este orden:
 
 1. Iniciar Catalog en `catalog-service`.
 2. Generar `.env` e iniciar Users en `users-service`.

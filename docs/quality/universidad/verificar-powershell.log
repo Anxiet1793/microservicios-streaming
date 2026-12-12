@@ -1,0 +1,13 @@
+ Container nevaro-u-prueba-20261023-smoke-run-c753d37bfe0b Creating 
+ Container nevaro-u-prueba-20261023-smoke-run-c753d37bfe0b Created 
+OK users-service online
+OK catalog-service online
+OK playback-service online
+OK frontend HTTP 200
+OK Register/Login reales
+OK JWT y autorización USER/ADMIN
+OK Catalog list
+OK Playback autenticado
+OK Playback: sesión, URL firmada MP4 206, progreso y pausa
+OK Sesión BFF/Redis y revocación refresh
+{"result":"passed","checks":10,"playbackWithMedia":true}

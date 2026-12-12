@@ -1,0 +1,772 @@
+{
+  "items": [
+    {
+      "importKey": "peliculitas:movie:cars-2006",
+      "typeId": 1,
+      "ficha": {
+        "title": "Cars: Una aventura sobre ruedas",
+        "originalTitle": "Cars",
+        "synopsis": "Camino a la carrera que puede darle la Copa Pistón, Rayo McQueen se pierde en Radiador Springs. Allí lo obligan a reparar la carretera que destrozó.",
+        "releaseYear": 2006,
+        "durationMinutes": 117,
+        "genres": [3, 9, 13],
+        "languages": [2],
+        "posterUrl": "posters/cars-una-aventura-sobre-ruedas-2006.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:interstellar-2014",
+      "typeId": 1,
+      "ficha": {
+        "title": "Interestelar",
+        "originalTitle": "Interstellar",
+        "synopsis": "Cooper deja a sus hijos en una Tierra que se queda sin cosechas y pilota una expedición a través de un agujero de gusano en busca de otro hogar.",
+        "releaseYear": 2014,
+        "durationMinutes": 169,
+        "genres": [1, 2, 5],
+        "languages": [2],
+        "posterUrl": "posters/interestelar-2014.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:sausage-party-2016",
+      "typeId": 1,
+      "ficha": {
+        "title": "Fiesta de salchichas",
+        "originalTitle": "Sausage Party",
+        "synopsis": "Los alimentos de un supermercado sueñan con que alguien los compre. Una salchicha empieza a investigar qué les sucede al llegar a la cocina.",
+        "releaseYear": 2016,
+        "durationMinutes": 89,
+        "genres": [3, 9],
+        "languages": [2],
+        "posterUrl": "posters/fiesta-de-salchichas-2016.webp"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:ben-10-secret-of-the-omnitrix-2007",
+      "typeId": 1,
+      "ficha": {
+        "title": "Ben 10: El secreto del Omnitrix",
+        "originalTitle": "Ben 10: Secret of the Omnitrix",
+        "synopsis": "Cuando el Omnitrix activa su cuenta regresiva de autodestrucción, Ben viaja al espacio con Tetrax para encontrar a Azmuth, el creador del dispositivo.",
+        "releaseYear": 2007,
+        "durationMinutes": 72,
+        "genres": [1, 4, 9],
+        "languages": [2],
+        "posterUrl": "posters/ben-10-el-secreto-del-omnitrix-2007.png"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:barbie-dreamtopia-festival-of-fun-2017",
+      "typeId": 1,
+      "ficha": {
+        "title": "Barbie Dreamtopia: Festival de diversión",
+        "originalTitle": "Barbie Dreamtopia: Festival of Fun",
+        "synopsis": "La imaginación de Chelsea lleva a Barbie y a su hermana por cuatro aventuras en los reinos de Dreamtopia.",
+        "releaseYear": 2017,
+        "durationMinutes": 45,
+        "genres": [9, 11, 13],
+        "languages": [2],
+        "posterUrl": "posters/barbie-dreamtopia-festival-de-diversion-2017.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:barbie-in-a-mermaid-tale-2-2012",
+      "typeId": 1,
+      "ficha": {
+        "title": "Barbie: Una aventura de sirenas 2",
+        "originalTitle": "Barbie in a Mermaid Tale 2",
+        "synopsis": "Merliah viaja a Australia para un campeonato de surf. Cuando Eris amenaza de nuevo al reino submarino, tendrá que conciliar la competencia con su vida de sirena.",
+        "releaseYear": 2012,
+        "durationMinutes": 74,
+        "genres": [5, 9, 11],
+        "languages": [2],
+        "posterUrl": "posters/barbie-una-aventura-de-sirenas-2-2012.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:spider-man-into-the-spider-verse-2018",
+      "typeId": 1,
+      "ficha": {
+        "title": "Spider-Man: Un nuevo universo",
+        "originalTitle": "Spider-Man: Into the Spider-Verse",
+        "synopsis": "Miles Morales descubre sus poderes en Brooklyn mientras un acelerador de partículas reúne a distintas versiones de Spider-Man. Juntos intentan cerrar la brecha entre sus mundos.",
+        "releaseYear": 2018,
+        "durationMinutes": 117,
+        "genres": [4, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/spider-man-un-nuevo-universo-2018.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:grown-ups-2010",
+      "typeId": 1,
+      "ficha": {
+        "title": "Son como niños",
+        "originalTitle": "Grown Ups",
+        "synopsis": "Cinco antiguos compañeros de básquet se reencuentran tras la muerte de su entrenador y llevan a sus familias a pasar un fin de semana junto al lago.",
+        "releaseYear": 2010,
+        "durationMinutes": 102,
+        "genres": [3],
+        "languages": [2],
+        "posterUrl": "posters/son-como-ninos-2010.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:rush-hour-1998",
+      "typeId": 1,
+      "ficha": {
+        "title": "Una pareja explosiva",
+        "originalTitle": "Rush Hour",
+        "synopsis": "Tras el secuestro de la hija de un diplomático chino en Los Ángeles, el inspector Lee y el detective Carter se ven obligados a trabajar juntos.",
+        "releaseYear": 1998,
+        "durationMinutes": 98,
+        "genres": [3, 4],
+        "languages": [2],
+        "posterUrl": "posters/una-pareja-explosiva-1998.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-longest-yard-2005",
+      "typeId": 1,
+      "ficha": {
+        "title": "Golpe bajo: El juego final",
+        "originalTitle": "The Longest Yard",
+        "synopsis": "Un exmariscal de campo encarcelado recibe el encargo de formar un equipo de presos para enfrentarse a los guardias en un partido de fútbol americano.",
+        "releaseYear": 2005,
+        "durationMinutes": 113,
+        "genres": [3],
+        "languages": [2],
+        "posterUrl": "posters/golpe-bajo-el-juego-final-2005.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-fast-and-the-furious-tokyo-drift-2006",
+      "typeId": 1,
+      "ficha": {
+        "title": "Rápidos y furiosos: Reto Tokio",
+        "originalTitle": "The Fast and the Furious: Tokyo Drift",
+        "synopsis": "Enviado a vivir con su padre en Tokio, Sean descubre las carreras de derrape. Su primer desafío al volante lo deja en deuda con Han.",
+        "releaseYear": 2006,
+        "durationMinutes": 110,
+        "genres": [4, 6],
+        "languages": [2],
+        "posterUrl": "posters/rapidos-y-furiosos-reto-tokio-2006.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-odyssey-2026",
+      "typeId": 1,
+      "ficha": {
+        "title": "La odisea",
+        "originalTitle": "The Odyssey",
+        "synopsis": "Tras la guerra de Troya, Odiseo intenta volver a Ítaca. En el mar, criaturas y dioses amenazan su regreso junto a Penélope y Telémaco.",
+        "releaseYear": 2026,
+        "durationMinutes": 172,
+        "genres": [4, 5, 11],
+        "languages": [2],
+        "posterUrl": "posters/la-odisea-2026.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:just-go-with-it-2011",
+      "typeId": 1,
+      "ficha": {
+        "title": "Una esposa de mentira",
+        "originalTitle": "Just Go with It",
+        "synopsis": "Un cirujano le pide a su asistente que finja ser la esposa de la que está a punto de divorciarse. Sostener la mentira acaba involucrando a los hijos de ella en un viaje a Hawái.",
+        "releaseYear": 2011,
+        "durationMinutes": 116,
+        "genres": [3, 8],
+        "languages": [2],
+        "posterUrl": "posters/una-esposa-de-mentira-2011.webp"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:avatar-2009",
+      "typeId": 1,
+      "ficha": {
+        "title": "Avatar",
+        "originalTitle": "Avatar",
+        "synopsis": "Jake Sully llega a Pandora para participar en el programa Avatar. Al convivir con los na’vi, entra en conflicto con quienes pretenden explotar su territorio.",
+        "releaseYear": 2009,
+        "durationMinutes": 162,
+        "genres": [1, 4, 5],
+        "languages": [2],
+        "posterUrl": "posters/avatar-2009.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:toy-story-2-1999",
+      "typeId": 1,
+      "ficha": {
+        "title": "Toy Story 2",
+        "originalTitle": "Toy Story 2",
+        "synopsis": "Un coleccionista se lleva a Woody. Mientras Buzz organiza el rescate, Woody descubre que forma parte de una colección destinada a un museo.",
+        "releaseYear": 1999,
+        "durationMinutes": 92,
+        "genres": [3, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/toy-story-2-1999.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:ice-age-dawn-of-the-dinosaurs-2009",
+      "typeId": 1,
+      "ficha": {
+        "title": "La era de hielo 3",
+        "originalTitle": "Ice Age: Dawn of the Dinosaurs",
+        "synopsis": "Sid recoge tres huevos y acaba en un mundo subterráneo habitado por dinosaurios. Manny, Diego y los demás bajan a buscarlo con la ayuda de Buck.",
+        "releaseYear": 2009,
+        "durationMinutes": 94,
+        "genres": [3, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/la-era-de-hielo-3-2009.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:megamind-2010",
+      "typeId": 1,
+      "ficha": {
+        "title": "Megamente",
+        "originalTitle": "Megamind",
+        "synopsis": "Después de derrotar a Metro Man, Megamente se queda sin rival y decide crear otro héroe. Su candidato tiene planes propios para la ciudad.",
+        "releaseYear": 2010,
+        "durationMinutes": 95,
+        "genres": [3, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/megamente-2010.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-karate-kid-1984",
+      "typeId": 1,
+      "ficha": {
+        "title": "Karate Kid",
+        "originalTitle": "The Karate Kid",
+        "synopsis": "Recién llegado a California, Daniel sufre el acoso de alumnos de Cobra Kai. El señor Miyagi acepta prepararlo para enfrentarlos en un torneo de karate.",
+        "releaseYear": 1984,
+        "durationMinutes": 126,
+        "genres": [2],
+        "languages": [2],
+        "posterUrl": "posters/karate-kid-1984.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-pursuit-of-happyness-2006",
+      "typeId": 1,
+      "ficha": {
+        "title": "En busca de la felicidad",
+        "originalTitle": "The Pursuit of Happyness",
+        "synopsis": "Chris Gardner intenta abrirse camino como corredor de bolsa en San Francisco mientras cuida a su hijo pequeño y busca dónde dormir cada noche.",
+        "releaseYear": 2006,
+        "durationMinutes": 117,
+        "genres": [2],
+        "languages": [2],
+        "posterUrl": "posters/en-busca-de-la-felicidad-2006.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:rio-2011",
+      "typeId": 1,
+      "ficha": {
+        "title": "Río",
+        "originalTitle": "Rio",
+        "synopsis": "Blu, un guacamayo criado en Minnesota que nunca aprendió a volar, viaja a Río de Janeiro para conocer a Perla. Los dos terminan huyendo de unos traficantes de aves.",
+        "releaseYear": 2011,
+        "durationMinutes": 96,
+        "genres": [3, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/rio-2011.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:titanic-1997",
+      "typeId": 1,
+      "ficha": {
+        "title": "Titanic",
+        "originalTitle": "Titanic",
+        "synopsis": "En el viaje inaugural del Titanic, Rose conoce a Jack, un pasajero de tercera clase. El choque con un iceberg cambia el destino de ambos.",
+        "releaseYear": 1997,
+        "durationMinutes": 194,
+        "genres": [2, 8],
+        "languages": [2],
+        "posterUrl": "posters/titanic-1997.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:die-hard-1988",
+      "typeId": 1,
+      "ficha": {
+        "title": "Duro de matar",
+        "originalTitle": "Die Hard",
+        "synopsis": "John McClane visita a su esposa durante una fiesta navideña en Los Ángeles. Cuando hombres armados toman el edificio, él queda libre para intentar rescatar a los rehenes.",
+        "releaseYear": 1988,
+        "durationMinutes": 132,
+        "genres": [4, 6],
+        "languages": [2],
+        "posterUrl": "posters/duro-de-matar-1988.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-terminator-1984",
+      "typeId": 1,
+      "ficha": {
+        "title": "Terminator",
+        "originalTitle": "The Terminator",
+        "synopsis": "Un cíborg llega del futuro para asesinar a Sarah Connor en Los Ángeles. Kyle Reese viaja a la misma época para protegerla.",
+        "releaseYear": 1984,
+        "durationMinutes": 107,
+        "genres": [1, 4, 6],
+        "languages": [2],
+        "posterUrl": "posters/terminator-1984.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:descendants-2015",
+      "typeId": 1,
+      "ficha": {
+        "title": "Descendientes",
+        "originalTitle": "Descendants",
+        "synopsis": "Los hijos de cuatro villanos reciben permiso para estudiar en Áuradon. Mal llega con una misión de Maléfica que pone a prueba su lealtad.",
+        "releaseYear": 2015,
+        "durationMinutes": 112,
+        "genres": [11, 13, 15],
+        "languages": [2],
+        "posterUrl": "posters/descendientes-2015.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:teen-titans-trouble-in-tokyo-2006",
+      "typeId": 1,
+      "ficha": {
+        "title": "Jóvenes Titanes: Misión Tokio",
+        "originalTitle": "Teen Titans: Trouble in Tokyo",
+        "synopsis": "El ataque de un ninja a la Torre de los Titanes lleva al equipo a Tokio. Allí Robin sigue la pista de un criminal al que muchos consideran una leyenda.",
+        "releaseYear": 2006,
+        "durationMinutes": 75,
+        "genres": [4, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/jovenes-titanes-mision-tokio-2006.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:monsters-vs-aliens-2009",
+      "typeId": 1,
+      "ficha": {
+        "title": "Monstruos vs. aliens",
+        "originalTitle": "Monsters vs. Aliens",
+        "synopsis": "Un meteorito convierte a Susan en una gigante el día de su boda. Cuando llega un robot extraterrestre, el gobierno la envía a combatirlo con otros monstruos.",
+        "releaseYear": 2009,
+        "durationMinutes": 94,
+        "genres": [1, 3, 9],
+        "languages": [2],
+        "posterUrl": "posters/monstruos-vs-aliens-2009.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:henry-danger-the-movie-2025",
+      "typeId": 1,
+      "ficha": {
+        "title": "Henry Danger: La película",
+        "originalTitle": "Henry Danger: The Movie",
+        "synopsis": "Una fan de Kid Danger arrastra a Henry a través de un portal. Los dos tienen que orientarse entre realidades alternativas para volver a Dystopia.",
+        "releaseYear": 2025,
+        "durationMinutes": 86,
+        "genres": [1, 3, 4, 5],
+        "languages": [2],
+        "posterUrl": "posters/henry-danger-la-pelicula-2025.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:hotel-transylvania-2012",
+      "typeId": 1,
+      "ficha": {
+        "title": "Hotel Transylvania",
+        "originalTitle": "Hotel Transylvania",
+        "synopsis": "Drácula reúne a los monstruos en su hotel para celebrar el cumpleaños de Mavis. La llegada de un huésped humano complica la fiesta y los planes del anfitrión.",
+        "releaseYear": 2012,
+        "durationMinutes": 91,
+        "genres": [3, 9, 13],
+        "languages": [2],
+        "posterUrl": "posters/hotel-transylvania-2012.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:dragon-ball-z-broly-el-legendario-super-saiyajin-1993",
+      "typeId": 1,
+      "ficha": {
+        "title": "Dragon Ball Z: Broly, el legendario super saiyajin",
+        "synopsis": "Paragus invita a Vegeta a un nuevo planeta saiyajin. Allí Goku y sus compañeros descubren el poder que esconde Broly, el hijo de su anfitrión.",
+        "releaseYear": 1993,
+        "durationMinutes": 72,
+        "genres": [4, 9],
+        "languages": [7],
+        "posterUrl": "posters/dragon-ball-z-broly-el-legendario-super-saiyajin-1993.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:cloudy-with-a-chance-of-meatballs-2009",
+      "typeId": 1,
+      "ficha": {
+        "title": "Lluvia de hamburguesas",
+        "originalTitle": "Cloudy with a Chance of Meatballs",
+        "synopsis": "Flint Lockwood inventa una máquina que convierte agua en comida. Su pueblo celebra la lluvia de platos preparados hasta que las porciones empiezan a crecer sin control.",
+        "releaseYear": 2009,
+        "durationMinutes": 90,
+        "genres": [3, 9, 11],
+        "languages": [2],
+        "posterUrl": "posters/lluvia-de-hamburguesas-2009.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:la-la-land-2016",
+      "typeId": 1,
+      "ficha": {
+        "title": "La La Land: Una historia de amor",
+        "originalTitle": "La La Land",
+        "synopsis": "Mia intenta conseguir un papel como actriz y Sebastian sueña con abrir un club de jazz. Se enamoran en Los Ángeles mientras sus carreras empiezan a exigirles caminos distintos.",
+        "releaseYear": 2016,
+        "durationMinutes": 128,
+        "genres": [2, 8, 15],
+        "languages": [2],
+        "posterUrl": "posters/la-la-land-una-historia-de-amor-2016.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:space-jam-1996",
+      "typeId": 1,
+      "ficha": {
+        "title": "Space Jam: El juego del siglo",
+        "originalTitle": "Space Jam",
+        "synopsis": "Los Looney Tunes reclutan a Michael Jordan para un partido de básquet contra extraterrestres que han robado el talento de varias estrellas de la NBA.",
+        "releaseYear": 1996,
+        "durationMinutes": 88,
+        "genres": [3, 9, 13],
+        "languages": [2],
+        "posterUrl": "posters/space-jam-el-juego-del-siglo-1996.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:looney-tunes-back-in-action-2003",
+      "typeId": 1,
+      "ficha": {
+        "title": "Looney Tunes: De vuelta en acción",
+        "originalTitle": "Looney Tunes: Back in Action",
+        "synopsis": "El Pato Lucas y un doble de riesgo siguen la pista de un diamante y de un agente desaparecido. Bugs Bunny se suma a la persecución antes de que ACME consiga la joya.",
+        "releaseYear": 2003,
+        "durationMinutes": 91,
+        "genres": [3, 5, 13],
+        "languages": [2],
+        "posterUrl": "posters/looney-tunes-de-vuelta-en-accion-2003.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-dukes-of-hazzard-2005",
+      "typeId": 1,
+      "ficha": {
+        "title": "Los duques de Hazzard",
+        "originalTitle": "The Dukes of Hazzard",
+        "synopsis": "Los primos Bo y Luke recorren el condado de Hazzard en el General Lee y descubren un plan de Boss Hogg que amenaza la granja familiar.",
+        "releaseYear": 2005,
+        "durationMinutes": 104,
+        "genres": [3, 4],
+        "languages": [2],
+        "posterUrl": "posters/los-duques-de-hazzard-2005.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:obsession-2025",
+      "typeId": 1,
+      "ficha": {
+        "title": "Obsesión",
+        "originalTitle": "Obsession",
+        "synopsis": "Bear pide que su amiga Nikki lo ame más que a nadie. Cuando el deseo se cumple, descubre las consecuencias de haber decidido por ella.",
+        "releaseYear": 2025,
+        "durationMinutes": 108,
+        "genres": [6, 7],
+        "languages": [2],
+        "posterUrl": "posters/obsesion-2025.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-pacifier-2005",
+      "typeId": 1,
+      "ficha": {
+        "title": "Niñera a prueba de balas",
+        "originalTitle": "The Pacifier",
+        "synopsis": "Un comando de la Marina recibe la misión de proteger a los cinco hijos de un científico. Cuidarlos en su propia casa exige habilidades que su entrenamiento militar apenas cubrió.",
+        "releaseYear": 2005,
+        "durationMinutes": 95,
+        "genres": [3, 13],
+        "languages": [2],
+        "posterUrl": "posters/ninera-a-prueba-de-balas-2005.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:are-we-there-yet-2005",
+      "typeId": 1,
+      "ficha": {
+        "title": "¿Quieren volverme loco?",
+        "originalTitle": "Are We There Yet?",
+        "synopsis": "Nick se ofrece a llevar a los hijos de Suzanne hasta Vancouver para reunirse con ella. Los niños se empeñan en hacerle imposible el viaje.",
+        "releaseYear": 2005,
+        "durationMinutes": 94,
+        "genres": [3, 5, 13],
+        "languages": [2],
+        "posterUrl": "posters/quieren-volverme-loco-2005.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:are-we-done-yet-2007",
+      "typeId": 1,
+      "ficha": {
+        "title": "Una casa patas arriba",
+        "originalTitle": "Are We Done Yet?",
+        "synopsis": "Nick y Suzanne compran una casa de campo para su familia. Las reparaciones se multiplican y el contratista acaba metido hasta en sus asuntos personales.",
+        "releaseYear": 2007,
+        "durationMinutes": 92,
+        "genres": [3, 13],
+        "languages": [2],
+        "posterUrl": "posters/una-casa-patas-arriba-2007.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:despicable-me-2-2013",
+      "typeId": 1,
+      "ficha": {
+        "title": "Mi villano favorito 2",
+        "originalTitle": "Despicable Me 2",
+        "synopsis": "La Liga Antivillanos recluta a Gru para investigar el robo de una sustancia peligrosa. Con la agente Lucy Wilde, busca al sospechoso en un centro comercial.",
+        "releaseYear": 2013,
+        "durationMinutes": 98,
+        "genres": [3, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/mi-villano-favorito-2-2013.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:speed-racer-2008",
+      "typeId": 1,
+      "ficha": {
+        "title": "Meteoro",
+        "originalTitle": "Speed Racer",
+        "synopsis": "Meteoro rechaza una oferta de la poderosa escudería Royalton y descubre cómo se manipulan las carreras. Para desafiar ese negocio cuenta con su familia y con el misterioso Corredor X.",
+        "releaseYear": 2008,
+        "durationMinutes": 135,
+        "genres": [4, 5],
+        "languages": [2],
+        "posterUrl": "posters/meteoro-2008.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:superbad-2007",
+      "typeId": 1,
+      "ficha": {
+        "title": "Supercool",
+        "originalTitle": "Superbad",
+        "synopsis": "Antes de graduarse, Seth y Evan se comprometen a llevar alcohol a una fiesta. El encargo se complica cuando intervienen su amigo Fogell y dos policías.",
+        "releaseYear": 2007,
+        "durationMinutes": 113,
+        "genres": [3],
+        "languages": [2],
+        "posterUrl": "posters/supercool-2007.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:project-x-2012",
+      "typeId": 1,
+      "ficha": {
+        "title": "Proyecto X",
+        "originalTitle": "Project X",
+        "synopsis": "Tres amigos organizan una fiesta de cumpleaños para ganar popularidad. La noticia se extiende y la casa se llena de muchos más invitados de los que pueden controlar.",
+        "releaseYear": 2012,
+        "durationMinutes": 88,
+        "genres": [3],
+        "languages": [2],
+        "posterUrl": "posters/proyecto-x-2012.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:scouts-guide-to-the-zombie-apocalypse-2015",
+      "typeId": 1,
+      "ficha": {
+        "title": "A la mierda con los zombis",
+        "originalTitle": "Scouts Guide to the Zombie Apocalypse",
+        "synopsis": "Tres scouts descubren que su pueblo está invadido por zombis. Con la ayuda de una camarera, ponen a prueba sus habilidades para salvar a los demás.",
+        "releaseYear": 2015,
+        "durationMinutes": 93,
+        "genres": [3, 7],
+        "languages": [2],
+        "posterUrl": "posters/a-la-mierda-con-los-zombis-2015.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:passengers-2016",
+      "typeId": 1,
+      "ficha": {
+        "title": "Pasajeros",
+        "originalTitle": "Passengers",
+        "synopsis": "Dos pasajeros despiertan de la hibernación décadas antes de que su nave alcance una colonia. Mientras buscan cómo vivir a bordo, descubren averías que amenazan a todos los viajeros.",
+        "releaseYear": 2016,
+        "durationMinutes": 116,
+        "genres": [1, 2, 8],
+        "languages": [2],
+        "posterUrl": "posters/pasajeros-2016.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-notebook-2004",
+      "typeId": 1,
+      "ficha": {
+        "title": "Diario de una pasión",
+        "originalTitle": "The Notebook",
+        "synopsis": "En una residencia de ancianos, un hombre lee la historia de Noah y Allie, dos jóvenes de distintas clases sociales que se enamoraron en Carolina del Sur.",
+        "releaseYear": 2004,
+        "durationMinutes": 123,
+        "genres": [2, 8],
+        "languages": [2],
+        "posterUrl": "posters/diario-de-una-pasion-2004.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:warm-bodies-2013",
+      "typeId": 1,
+      "ficha": {
+        "title": "Mi novio es un zombi",
+        "originalTitle": "Warm Bodies",
+        "synopsis": "Durante un ataque, un zombi llamado R protege a Julie en lugar de devorarla. Su relación empieza a cambiarlo y altera la convivencia entre los vivos y los muertos.",
+        "releaseYear": 2013,
+        "durationMinutes": 98,
+        "genres": [3, 7, 8],
+        "languages": [2],
+        "posterUrl": "posters/mi-novio-es-un-zombi-2013.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:herbie-fully-loaded-2005",
+      "typeId": 1,
+      "ficha": {
+        "title": "Herbie: A toda marcha",
+        "originalTitle": "Herbie: Fully Loaded",
+        "synopsis": "Maggie Peyton sueña con competir en automovilismo. Al rescatar del desguace a un Volkswagen Escarabajo con voluntad propia, encuentra el compañero de carreras que necesitaba.",
+        "releaseYear": 2005,
+        "durationMinutes": 100,
+        "genres": [3, 13],
+        "languages": [2],
+        "posterUrl": "posters/herbie-a-toda-marcha-2005.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:click-2006",
+      "typeId": 1,
+      "ficha": {
+        "title": "Click: Perdiendo el control",
+        "originalTitle": "Click",
+        "synopsis": "Un arquitecto consigue un control remoto que le permite adelantar momentos de su vida. Los problemas empiezan cuando el aparato aprende qué partes suele saltarse.",
+        "releaseYear": 2006,
+        "durationMinutes": 108,
+        "genres": [3, 11],
+        "languages": [2],
+        "posterUrl": "posters/click-perdiendo-el-control-2006.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:the-wolf-of-wall-street-2013",
+      "typeId": 1,
+      "ficha": {
+        "title": "El lobo de Wall Street",
+        "originalTitle": "The Wolf of Wall Street",
+        "synopsis": "Jordan Belfort construye una firma de corretaje vendiendo acciones mediante engaños. Su fortuna crece al mismo tiempo que el interés del FBI por sus operaciones.",
+        "releaseYear": 2013,
+        "durationMinutes": 179,
+        "genres": [2, 3],
+        "languages": [2],
+        "posterUrl": "posters/el-lobo-de-wall-street-2013.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:miraculous-world-nueva-york-heroes-unidos-2020",
+      "typeId": 1,
+      "ficha": {
+        "title": "Miraculous World: Nueva York, héroes unidos",
+        "synopsis": "Marinette y sus compañeros viajan a Nueva York por la semana de la amistad francoestadounidense. Una amenaza reúne a Ladybug y Cat Noir con los superhéroes locales.",
+        "releaseYear": 2020,
+        "durationMinutes": 55,
+        "genres": [4, 5, 9],
+        "languages": [2],
+        "posterUrl": "posters/miraculous-world-nueva-york-heroes-unidos-2020.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:50-first-dates-2004",
+      "typeId": 1,
+      "ficha": {
+        "title": "Como si fuera la primera vez",
+        "originalTitle": "50 First Dates",
+        "synopsis": "Henry conoce a Lucy en Hawái y quiere volver a verla. Como ella pierde cada noche los recuerdos del día anterior, Henry tiene que presentarse de nuevo cada mañana.",
+        "releaseYear": 2004,
+        "durationMinutes": 99,
+        "genres": [3, 8],
+        "languages": [2],
+        "posterUrl": "posters/como-si-fuera-la-primera-vez-2004.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:pulp-fiction-1994",
+      "typeId": 1,
+      "ficha": {
+        "title": "Tiempos violentos",
+        "originalTitle": "Pulp Fiction",
+        "synopsis": "En Los Ángeles se cruzan las historias de dos asesinos a sueldo, un boxeador que rompe un trato y la esposa de un jefe del crimen.",
+        "releaseYear": 1994,
+        "durationMinutes": 154,
+        "genres": [2, 6],
+        "languages": [2],
+        "posterUrl": "posters/tiempos-violentos-1994.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:rocky-1976",
+      "typeId": 1,
+      "ficha": {
+        "title": "Rocky",
+        "originalTitle": "Rocky",
+        "synopsis": "Rocky Balboa boxea en pequeños clubes de Filadelfia hasta que el campeón mundial de peso pesado, Apollo Creed, lo elige como rival. Rocky se prepara para aguantar los quince asaltos.",
+        "releaseYear": 1976,
+        "durationMinutes": 119,
+        "genres": [2],
+        "languages": [2],
+        "posterUrl": "posters/rocky-1976.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:shrek-2-2004",
+      "typeId": 1,
+      "ficha": {
+        "title": "Shrek 2",
+        "originalTitle": "Shrek 2",
+        "synopsis": "Después de su luna de miel, Shrek y Fiona viajan con Burro a Muy Muy Lejano para conocer a los padres de ella. El rey esperaba que su hija volviera acompañada de otro esposo.",
+        "releaseYear": 2004,
+        "durationMinutes": 93,
+        "genres": [3, 9, 11],
+        "languages": [2],
+        "posterUrl": "posters/shrek-2-2004.jpg"
+      }
+    },
+    {
+      "importKey": "peliculitas:movie:x-men-days-of-future-past-2014",
+      "typeId": 1,
+      "ficha": {
+        "title": "X-Men: Días del futuro pasado",
+        "originalTitle": "X-Men: Days of Future Past",
+        "synopsis": "Los Centinelas están acabando con los mutantes. Los X-Men envían la conciencia de Wolverine a su cuerpo de 1973 para reunir a Charles Xavier y Magneto y cambiar el futuro.",
+        "releaseYear": 2014,
+        "durationMinutes": 131,
+        "genres": [1, 4, 5],
+        "languages": [2],
+        "posterUrl": "posters/x-men-dias-del-futuro-pasado-2014.jpg"
+      }
+    }
+  ]
+}

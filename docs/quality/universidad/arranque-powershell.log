@@ -1,0 +1,668 @@
+Docker Compose version v5.6.0
+Preparando .env local con credenciales nuevas. Se conserva si ya existe.
+.env raíz ya existe; se conserva sin cambios.
+Construyendo e iniciando. La primera vez necesita Internet; no cierres esta ventana.
+ Image nevaro-u-prueba-20261023-frontend:local Building 
+ Image nevaro-u-prueba-20261023-minio:local Building 
+ Image nevaro-u-prueba-20261023-users:local Building 
+ Image nevaro-u-prueba-20261023-catalog:local Building 
+ Image nevaro-u-prueba-20261023-playback:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.57kB 0.0s done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 [minio internal] load build definition from minio.Dockerfile
+#3 transferring dockerfile: 844B done
+#3 DONE 0.0s
+
+#4 [users-service internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.10kB done
+#4 DONE 0.0s
+
+#5 [playback-service internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.16kB done
+#5 DONE 0.1s
+
+#6 [catalog-service internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.25kB done
+#6 DONE 0.1s
+
+#7 [frontend internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#7 DONE 0.1s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 32B
+#8 transferring context: 153B done
+#8 DONE 0.0s
+
+#9 [playback-service internal] load .dockerignore
+#9 transferring context: 138B done
+#9 DONE 0.0s
+
+#10 [playback-service dependencies 1/4] FROM docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 0.0s done
+#10 DONE 0.0s
+
+#11 [playback-service internal] load build context
+#11 transferring context: 351.88kB 0.0s done
+#11 DONE 0.1s
+
+#12 [playback-service dependencies 2/4] WORKDIR /app
+#12 CACHED
+
+#13 [playback-service dependencies 3/4] COPY package*.json ./
+#13 CACHED
+
+#14 [playback-service dependencies 4/4] RUN npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2
+#14 CACHED
+
+#15 [frontend internal] load build context
+#15 ...
+
+#16 [playback-service builder 1/2] COPY . .
+#16 DONE 0.0s
+
+#15 [frontend internal] load build context
+#15 transferring context: 11.23MB 0.5s done
+#15 DONE 0.5s
+
+#12 [frontend dependencies 2/4] WORKDIR /app
+#12 CACHED
+
+#17 [frontend dependencies 3/4] COPY package*.json ./
+#17 CACHED
+
+#18 [frontend dependencies 4/4] RUN npm install -g npm@12.2.0 && npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2
+#18 CACHED
+
+#19 [frontend builder 1/2] COPY . .
+#19 CACHED
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 0.226 npm notice run nevaro-frontend@0.1.0 build
+#20 ...
+
+#21 [catalog-service] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#21 DONE 0.9s
+
+#22 [catalog-service] docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#22 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e 0.0s done
+#22 CACHED
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 0.226 npm notice run next build
+#20 ...
+
+#9 [minio internal] load .dockerignore
+#9 transferring context: 138B done
+#9 DONE 0.0s
+
+#23 [minio internal] load metadata for docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#23 DONE 1.1s
+
+#24 [minio internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251
+#24 DONE 1.1s
+
+#25 [minio stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251
+#25 resolve docker.io/library/debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251 0.0s done
+#25 DONE 0.0s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 0.533 ▲ Next.js 16.4.2 (Turbopack)
+#20 ...
+
+#26 [minio builder 1/4] FROM docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#26 resolve docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848 0.0s done
+#26 DONE 0.0s
+
+#27 [minio builder 3/4] WORKDIR /source
+#27 CACHED
+
+#28 [minio builder 4/4] RUN CGO_ENABLED=0 go build -trimpath -o /minio .
+#28 CACHED
+
+#29 [minio stage-1 3/4] COPY --from=builder /minio /usr/local/bin/minio
+#29 CACHED
+
+#30 [minio stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home minio && mkdir /data && chown minio:minio /data
+#30 CACHED
+
+#31 [minio builder 2/4] RUN git clone https://github.com/minio/minio.git /source && cd /source && git checkout "9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a"
+#31 CACHED
+
+#32 [minio stage-1 4/4] COPY --from=builder /source/LICENSE /usr/share/doc/minio/LICENSE
+#32 CACHED
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 0.563 ✓ Running next.config.ts took 29ms
+#20 0.578 
+#20 0.602   Creating an optimized production build ...
+#20 ...
+
+#33 [minio] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:89ef574a9e8080db51cf05f17e59c872d5d88a979afc3e40aa5250ebe24458fd 0.0s done
+#33 exporting config sha256:2ad545c0408b99711fcd07651bb1cf8acd510ec9f8c1cf50d0a2e6226f6bd9db 0.0s done
+#33 exporting attestation manifest sha256:facdba16ec7cac35ce4825f68daad8c3ba62df79e2654ad9b850a101aecf5c1c 0.0s done
+#33 exporting manifest list sha256:a4725b44e818fc4d35c46f016145b5146f4541a7244e843aa84263c95651b7e5 0.0s done
+#33 naming to docker.io/library/nevaro-u-prueba-20261023-minio:local done
+#33 unpacking to docker.io/library/nevaro-u-prueba-20261023-minio:local 0.0s done
+#33 DONE 0.1s
+
+#34 [minio] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [playback-service builder 2/2] RUN npm run build && npm run build:scripts
+#35 0.444 
+#35 0.444 > playback-service@0.1.0 build
+#35 0.444 > next build
+#35 0.444 
+#35 1.114 ▲ Next.js 16.4.2 (Turbopack)
+#35 1.255 ✓ Running next.config.ts took 141ms
+#35 1.277 
+#35 1.323   Creating an optimized production build ...
+#35 ...
+
+#10 [catalog-service dependencies 1/4] FROM docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 0.0s done
+#10 DONE 0.0s
+
+#7 [catalog-service internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#7 DONE 0.7s
+
+#36 [users-service internal] load .dockerignore
+#36 transferring context: 189B done
+#36 DONE 0.1s
+
+#37 [catalog-service internal] load .dockerignore
+#37 transferring context: 193B done
+#37 DONE 0.1s
+
+#10 [users-service dependencies 1/4] FROM docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 0.0s done
+#10 DONE 0.0s
+
+#38 [catalog-service internal] load build context
+#38 transferring context: 284.87kB 0.1s done
+#38 DONE 0.2s
+
+#39 [users-service internal] load build context
+#39 transferring context: 328.95kB 0.1s done
+#39 DONE 0.2s
+
+#40 [catalog-service runner 1/3] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#40 CACHED
+
+#41 [catalog-service runner 2/3] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#41 CACHED
+
+#42 [catalog-service builder 3/3] RUN npm run build && npm run build:init
+#42 CACHED
+
+#43 [catalog-service builder 2/3] COPY . .
+#43 CACHED
+
+#44 [catalog-service dependencies 1/2] COPY package.json package-lock.json ./
+#44 CACHED
+
+#45 [catalog-service builder 1/3] COPY --from=dependencies /app/node_modules ./node_modules
+#45 CACHED
+
+#46 [catalog-service dependencies 2/2] RUN npm ci --no-audit --no-fund
+#46 CACHED
+
+#47 [catalog-service runner 3/3] COPY --from=builder --chown=node:node /app/dist/init-mongo.mjs ./init-mongo.mjs
+#47 CACHED
+
+#48 [users-service builder 3/3] RUN npm run build && npm run build:scripts
+#48 CACHED
+
+#49 [users-service runner 3/4] COPY --from=builder --chown=node:node /app/dist ./dist
+#49 CACHED
+
+#50 [users-service builder 2/3] COPY . .
+#50 CACHED
+
+#51 [users-service builder 1/3] COPY --from=dependencies /app/node_modules ./node_modules
+#51 CACHED
+
+#52 [users-service dependencies 2/2] RUN npm ci --no-audit --no-fund --foreground-scripts --fetch-timeout=60000 --fetch-retries=2
+#52 CACHED
+
+#53 [users-service dependencies 1/2] COPY package.json package-lock.json ./
+#53 CACHED
+
+#54 [users-service runner 1/4] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#54 CACHED
+
+#55 [users-service runner 2/4] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#55 CACHED
+
+#12 [users-service dependencies 2/4] WORKDIR /app
+#12 CACHED
+
+#56 [users-service runner 4/4] COPY --from=builder --chown=node:node /app/drizzle ./drizzle
+#56 CACHED
+
+#57 [catalog-service] exporting to image
+#57 exporting layers done
+#57 exporting manifest sha256:8a5d3ff31d2bc78312c1152bbf42a7d42be77300e29f59aab5c62c2eab662487 0.1s done
+#57 exporting config sha256:c8f5df0caad667dc114609dba2c6f7a13609b98a1aedeef3eb89e4f873473a3e
+#57 exporting config sha256:c8f5df0caad667dc114609dba2c6f7a13609b98a1aedeef3eb89e4f873473a3e 0.1s done
+#57 exporting attestation manifest sha256:2ccc6cafa4adcd0355416139c322265d7f89011e403ec3e26c4ce94848e1a673 0.1s done
+#57 exporting manifest list sha256:7feaabe9c7dc555325991fcedd1d5939b19fc8977596b0e0aefd76beb565c0ef
+#57 exporting manifest list sha256:7feaabe9c7dc555325991fcedd1d5939b19fc8977596b0e0aefd76beb565c0ef 0.0s done
+#57 naming to docker.io/library/nevaro-u-prueba-20261023-catalog:local 0.0s done
+#57 unpacking to docker.io/library/nevaro-u-prueba-20261023-catalog:local 0.0s done
+#57 DONE 0.5s
+
+#58 [users-service] exporting to image
+#58 exporting layers 0.0s done
+#58 exporting manifest sha256:b28716f4504f493d30a2451ad11355c1cfa38bf90301fff61f16e74bc908ec37 0.1s done
+#58 exporting config sha256:c40552a94281abf7b122dce2be2f5323350c6a57c54c0c79738e7eacc12c5280 0.1s done
+#58 exporting attestation manifest sha256:9236da074371a0d9c94e31ff528b640d9f751b36e700fd85fa74e3708ab114ca 0.1s done
+#58 exporting manifest list sha256:2957b209768a51d27676d7db676ae5ded298c36a761ab4c6ea0c786b026ac007 0.0s done
+#58 naming to docker.io/library/nevaro-u-prueba-20261023-users:local done
+#58 unpacking to docker.io/library/nevaro-u-prueba-20261023-users:local 0.0s done
+#58 DONE 0.5s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 ...
+
+#59 [catalog-service] resolving provenance for metadata file
+#59 DONE 0.1s
+
+#60 [users-service] resolving provenance for metadata file
+#60 DONE 0.0s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 5.080 ✓ Compiled successfully in 4.5s
+#20 5.083   Running TypeScript ...
+#20 9.106   Finished TypeScript in 4.0s ...
+#20 9.108   Collecting page data using 15 workers ...
+#20 ...
+
+#35 [playback-service builder 2/2] RUN npm run build && npm run build:scripts
+#35 4.924 ✓ Compiled successfully in 3.6s
+#35 4.927   Running TypeScript ...
+#35 7.585   Finished TypeScript in 2.7s ...
+#35 7.587   Collecting page data using 14 workers ...
+#35 8.963   Generating static pages using 14 workers (0/2) ...
+#35 9.275 ✓ Generating static pages using 14 workers (2/2) in 311ms
+#35 9.279   Finalizing page optimization ...
+#35 9.523 
+#35 9.525 Route (app)
+#35 9.525 ┌ ○ /_not-found
+#35 9.525 ├ ƒ /api/health
+#35 9.525 ├ ƒ /api/v1/media/assets
+#35 9.525 ├ ƒ /api/v1/media/assets/[assetId]
+#35 9.525 ├ ƒ /api/v1/playback/me/continue-watching
+#35 9.525 ├ ƒ /api/v1/playback/me/history
+#35 9.525 ├ ƒ /api/v1/playback/sessions
+#35 9.525 ├ ƒ /api/v1/playback/sessions/[sessionId]/complete
+#35 9.525 ├ ƒ /api/v1/playback/sessions/[sessionId]/pause
+#35 9.525 ├ ƒ /api/v1/playback/sessions/[sessionId]/progress
+#35 9.525 ├ ƒ /api/v1/playback/sessions/[sessionId]/refresh-url
+#35 9.525 └ ƒ /api/v1/playback/sessions/[sessionId]/resume
+#35 9.525 
+#35 9.525 
+#35 9.525 ○  (Static)   prerendered as static content
+#35 9.525 ƒ  (Dynamic)  server-rendered on demand
+#35 9.525 
+#35 9.669 
+#35 9.669 > playback-service@0.1.0 build:scripts
+#35 9.669 > esbuild scripts/init.ts --bundle --platform=node --target=node24 --format=esm --external:mongodb --external:minio --external:busboy --outfile=dist/init.mjs
+#35 9.669 
+#35 9.711 
+#35 9.711   dist/init.mjs  782.6kb
+#35 9.711 
+#35 9.711 ⚡ Done in 23ms
+#35 DONE 9.7s
+
+#61 [playback-service runner 3/7] RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+#61 CACHED
+
+#62 [playback-service runner 4/7] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#62 DONE 0.7s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 ...
+
+#63 [playback-service runner 5/7] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#63 DONE 0.1s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 10.30   Generating static pages using 15 workers (0/17) ...
+#20 10.42   Generating static pages using 15 workers (4/17) 
+#20 ...
+
+#64 [playback-service runner 6/7] COPY --from=builder --chown=node:node /app/public ./public
+#64 DONE 0.1s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 10.46   Generating static pages using 15 workers (8/17) 
+#20 ...
+
+#65 [playback-service runner 7/7] COPY --from=builder --chown=node:node /app/dist ./dist
+#65 DONE 0.1s
+
+#20 [frontend builder 2/2] RUN npm run build
+#20 10.54   Generating static pages using 15 workers (12/17) 
+#20 10.56 ✓ Generating static pages using 15 workers (17/17) in 252ms
+#20 10.56   Finalizing page optimization ...
+#20 10.82 
+#20 10.82 Route (app)
+#20 10.82 ┌ ƒ /
+#20 10.82 ├ ○ /_not-found
+#20 10.82 ├ ƒ /admin
+#20 10.82 ├ ƒ /admin/content
+#20 10.82 ├ ƒ /admin/content/[tituloId]
+#20 10.82 ├ ƒ /admin/upload
+#20 10.82 ├ ƒ /api/bff/[...path]
+#20 10.82 ├ ƒ /continue-watching
+#20 10.82 ├ ƒ /explore
+#20 10.82 ├ ƒ /history
+#20 10.82 ├ ƒ /home
+#20 10.82 ├ ○ /icon.svg
+#20 10.82 ├ ƒ /login
+#20 10.82 ├ ƒ /my-list
+#20 10.82 ├ ƒ /preferences
+#20 10.82 ├ ƒ /profile
+#20 10.82 ├ ƒ /register
+#20 10.82 ├ ƒ /search
+#20 10.82 ├ ƒ /title/[tituloId]
+#20 10.82 └ ƒ /watch/[tituloId]
+#20 10.82 
+#20 10.82 
+#20 10.82 ƒ Proxy (Middleware)
+#20 10.82 
+#20 10.82 ○  (Static)   prerendered as static content
+#20 10.82 ƒ  (Dynamic)  server-rendered on demand
+#20 10.82 
+#20 DONE 10.9s
+
+#66 [playback-service] exporting to image
+#66 exporting layers
+#66 ...
+
+#12 [frontend dependencies 2/4] WORKDIR /app
+#12 CACHED
+
+#67 [frontend stage-2 3/6] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#67 DONE 0.3s
+
+#66 [playback-service] exporting to image
+#66 ...
+
+#68 [frontend stage-2 4/6] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#68 DONE 0.1s
+
+#69 [frontend stage-2 5/6] COPY --from=builder --chown=node:node /app/public ./public
+#69 DONE 0.1s
+
+#70 [frontend stage-2 6/6] COPY --from=builder --chown=node:node /app/docs/licenses ./licenses
+#70 DONE 0.0s
+
+#71 [frontend] exporting to image
+#71 exporting layers 1.1s done
+#71 exporting manifest sha256:0e3e08bbdd0290ecff761fd0acebcac6b4934a4ced66925345dd516e9cf4b869 0.0s done
+#71 exporting config sha256:47073ded9050297b5a0411ee00cf931781624fb3bc2c03509518ab7f6457fc5f 0.0s done
+#71 exporting attestation manifest sha256:0de9db1568c2b250ea9f9e212a8c480deac787cdda8dc3db21753bb24e7181d0 0.0s done
+#71 exporting manifest list sha256:00fb03f8d6e72790fd7e0488030805e12f331dac28d13b1275e53e575b9db38a 0.0s done
+#71 naming to docker.io/library/nevaro-u-prueba-20261023-frontend:local done
+#71 unpacking to docker.io/library/nevaro-u-prueba-20261023-frontend:local
+#71 ...
+
+#66 [playback-service] exporting to image
+#66 exporting layers 1.8s done
+#66 exporting manifest sha256:8d0e7cd096ebf47b72145601ac3d3c48940dc628d46e5bcd89888362c7224a1f 0.0s done
+#66 exporting config sha256:108f894745e378c03138ca60c65c028f6fe2e3206c14d7e8368b0bbb45f92011 0.0s done
+#66 exporting attestation manifest sha256:4e0aa51373bebef28acf983813fc2ab5ccd6d09d467ef217dd3435087675e608 0.0s done
+#66 exporting manifest list sha256:7ef597dc49f807d3a3b68a8e22e4a9ca651407e187f3807d6af4f0eeea80c3e2 0.0s done
+#66 naming to docker.io/library/nevaro-u-prueba-20261023-playback:local done
+#66 unpacking to docker.io/library/nevaro-u-prueba-20261023-playback:local 0.4s done
+#66 DONE 2.3s
+
+#72 [playback-service] resolving provenance for metadata file
+#72 DONE 0.0s
+
+#71 [frontend] exporting to image
+#71 unpacking to docker.io/library/nevaro-u-prueba-20261023-frontend:local 0.4s done
+#71 DONE 1.6s
+
+#73 [frontend] resolving provenance for metadata file
+#73 DONE 0.0s
+ Image nevaro-u-prueba-20261023-playback:local Built 
+ Image nevaro-u-prueba-20261023-frontend:local Built 
+ Image nevaro-u-prueba-20261023-users:local Built 
+ Image nevaro-u-prueba-20261023-catalog:local Built 
+ Image nevaro-u-prueba-20261023-minio:local Built 
+ Network nevaro-u-prueba-20261023_backplane Creating 
+ Network nevaro-u-prueba-20261023_backplane Creating 
+ Network nevaro-u-prueba-20261023_backplane Created 
+ Network nevaro-u-prueba-20261023_backplane Created 
+ Volume nevaro-u-prueba-20261023_catalog-mongodb-data Creating 
+ Volume nevaro-u-prueba-20261023_catalog-mongodb-data Creating 
+ Volume nevaro-u-prueba-20261023_catalog-mongodb-data Created 
+ Volume nevaro-u-prueba-20261023_catalog-mongodb-data Created 
+ Network nevaro-u-prueba-20261023_catalog-data Creating 
+ Network nevaro-u-prueba-20261023_catalog-data Creating 
+ Network nevaro-u-prueba-20261023_catalog-data Created 
+ Network nevaro-u-prueba-20261023_catalog-data Created 
+ Volume nevaro-u-prueba-20261023_redis-data Creating 
+ Volume nevaro-u-prueba-20261023_redis-data Creating 
+ Volume nevaro-u-prueba-20261023_redis-data Created 
+ Volume nevaro-u-prueba-20261023_redis-data Created 
+ Network nevaro-u-prueba-20261023_users-data Creating 
+ Network nevaro-u-prueba-20261023_users-data Creating 
+ Network nevaro-u-prueba-20261023_users-data Created 
+ Network nevaro-u-prueba-20261023_users-data Created 
+ Volume nevaro-u-prueba-20261023_seed-state Creating 
+ Volume nevaro-u-prueba-20261023_seed-state Creating 
+ Volume nevaro-u-prueba-20261023_seed-state Created 
+ Volume nevaro-u-prueba-20261023_seed-state Created 
+ Volume nevaro-u-prueba-20261023_users-postgres-data Creating 
+ Volume nevaro-u-prueba-20261023_users-postgres-data Creating 
+ Volume nevaro-u-prueba-20261023_users-postgres-data Created 
+ Volume nevaro-u-prueba-20261023_users-postgres-data Created 
+ Volume nevaro-u-prueba-20261023_playback-mongodb-data Creating 
+ Volume nevaro-u-prueba-20261023_playback-mongodb-data Creating 
+ Volume nevaro-u-prueba-20261023_playback-mongodb-data Created 
+ Volume nevaro-u-prueba-20261023_playback-mongodb-data Created 
+ Volume nevaro-u-prueba-20261023_minio-data Creating 
+ Volume nevaro-u-prueba-20261023_minio-data Creating 
+ Volume nevaro-u-prueba-20261023_minio-data Created 
+ Volume nevaro-u-prueba-20261023_minio-data Created 
+ Network nevaro-u-prueba-20261023_playback-data Creating 
+ Network nevaro-u-prueba-20261023_playback-data Creating 
+ Network nevaro-u-prueba-20261023_playback-data Created 
+ Network nevaro-u-prueba-20261023_playback-data Created 
+ Network nevaro-u-prueba-20261023_sessions Creating 
+ Network nevaro-u-prueba-20261023_sessions Creating 
+ Network nevaro-u-prueba-20261023_sessions Created 
+ Network nevaro-u-prueba-20261023_sessions Created 
+ Network nevaro-u-prueba-20261023_edge Creating 
+ Network nevaro-u-prueba-20261023_edge Creating 
+ Network nevaro-u-prueba-20261023_edge Created 
+ Network nevaro-u-prueba-20261023_edge Created 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Creating 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Created 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Creating 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Created 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Creating 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Created 
+ Container nevaro-u-prueba-20261023-redis-1 Creating 
+ Container nevaro-u-prueba-20261023-redis-1 Created 
+ Container nevaro-u-prueba-20261023-minio-1 Creating 
+ Container nevaro-u-prueba-20261023-minio-1 Created 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Creating 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Created 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Creating 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Created 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Creating 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Created 
+ Container nevaro-u-prueba-20261023-users-service-1 Creating 
+ Container nevaro-u-prueba-20261023-users-service-1 Created 
+ Container nevaro-u-prueba-20261023-users-seed-1 Creating 
+ Container nevaro-u-prueba-20261023-users-seed-1 Created 
+ Container nevaro-u-prueba-20261023-playback-init-1 Creating 
+ Container nevaro-u-prueba-20261023-playback-init-1 Created 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Creating 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Created 
+ Container nevaro-u-prueba-20261023-playback-service-1 Creating 
+ Container nevaro-u-prueba-20261023-playback-service-1 Created 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Creating 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Created 
+ Container nevaro-u-prueba-20261023-frontend-1 Creating 
+ Container nevaro-u-prueba-20261023-frontend-1 Created 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Starting 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Started 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Starting 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Started 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Healthy 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Starting 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Started 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Starting 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Started 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Starting 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Started 
+ Container nevaro-u-prueba-20261023-redis-1 Starting 
+ Container nevaro-u-prueba-20261023-redis-1 Started 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Starting 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Started 
+ Container nevaro-u-prueba-20261023-minio-1 Starting 
+ Container nevaro-u-prueba-20261023-minio-1 Started 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Exited 
+ Container nevaro-u-prueba-20261023-users-seed-1 Starting 
+ Container nevaro-u-prueba-20261023-users-seed-1 Started 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Exited 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-service-1 Starting 
+ Container nevaro-u-prueba-20261023-users-service-1 Started 
+ Container nevaro-u-prueba-20261023-minio-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Exited 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Healthy 
+ Container nevaro-u-prueba-20261023-minio-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-init-1 Starting 
+ Container nevaro-u-prueba-20261023-playback-init-1 Started 
+ Container nevaro-u-prueba-20261023-users-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Exited 
+ Container nevaro-u-prueba-20261023-users-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Starting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Started 
+ Container nevaro-u-prueba-20261023-users-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Waiting 
+ Container nevaro-u-prueba-20261023-minio-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-init-1 Exited 
+ Container nevaro-u-prueba-20261023-minio-1 Healthy 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-service-1 Starting 
+ Container nevaro-u-prueba-20261023-playback-service-1 Started 
+ Container nevaro-u-prueba-20261023-users-seed-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-seed-1 Exited 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Starting 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Started 
+ Container nevaro-u-prueba-20261023-playback-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Waiting 
+ Container nevaro-u-prueba-20261023-redis-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-redis-1 Healthy 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Exited 
+ Container nevaro-u-prueba-20261023-frontend-1 Starting 
+ Container nevaro-u-prueba-20261023-frontend-1 Started 
+ Container nevaro-u-prueba-20261023-minio-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-seed-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Waiting 
+ Container nevaro-u-prueba-20261023-redis-1 Waiting 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Waiting 
+ Container nevaro-u-prueba-20261023-frontend-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-service-1 Waiting 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Waiting 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Waiting 
+ Container nevaro-u-prueba-20261023-stack-seed-1 Exited 
+ Container nevaro-u-prueba-20261023-catalog-init-1 Exited 
+ Container nevaro-u-prueba-20261023-users-postgres-1 Healthy 
+ Container nevaro-u-prueba-20261023-catalog-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-migrate-1 Exited 
+ Container nevaro-u-prueba-20261023-catalog-mongodb-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-init-1 Exited 
+ Container nevaro-u-prueba-20261023-playback-replica-init-1 Exited 
+ Container nevaro-u-prueba-20261023-users-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-users-seed-1 Exited 
+ Container nevaro-u-prueba-20261023-redis-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-service-1 Healthy 
+ Container nevaro-u-prueba-20261023-playback-mongodb-1 Healthy 
+ Container nevaro-u-prueba-20261023-minio-1 Healthy 
+ Container nevaro-u-prueba-20261023-frontend-1 Healthy 
+Preparando las 16 fichas ficticias con el clip sintetico de prueba.
+ Container nevaro-u-prueba-20261023-stack-seed-run-125387009960 Creating 
+ Container nevaro-u-prueba-20261023-stack-seed-run-125387009960 Created 
+{"event":"university_demo_catalog_ready","received":16,"inserted":16,"duplicates":0,"published":16,"alreadyPublished":0,"withdrawn":0,"sharedSyntheticClip":true}
+Verificando APIs, autenticacion y lectura del MP4...
+ Container nevaro-u-prueba-20261023-smoke-run-871007ca773f Creating 
+ Container nevaro-u-prueba-20261023-smoke-run-871007ca773f Created 
+OK users-service online
+OK catalog-service online
+OK playback-service online
+OK frontend HTTP 200
+OK Register/Login reales
+OK JWT y autorización USER/ADMIN
+OK Catalog list
+OK Playback autenticado
+OK Playback: sesión, URL firmada MP4 206, progreso y pausa
+OK Sesión BFF/Redis y revocación refresh
+{"result":"passed","checks":10,"playbackWithMedia":true}
+NAME                                               IMAGE                                                                               COMMAND                  SERVICE                 CREATED          STATUS                      PORTS
+nevaro-u-prueba-20261023-catalog-init-1            nevaro-u-prueba-20261023-catalog:local                                              "docker-entrypoint.s…"   catalog-init            37 seconds ago   Exited (0) 29 seconds ago   
+nevaro-u-prueba-20261023-catalog-mongodb-1         mongo:8.0@sha256:4968f22d0c6c10ef29952f3e807f62872ba22b3312f25803564fbfc08255efc2   "docker-entrypoint.s…"   catalog-mongodb         37 seconds ago   Up 36 seconds (healthy)     27017/tcp
+nevaro-u-prueba-20261023-catalog-service-1         nevaro-u-prueba-20261023-catalog:local                                              "docker-entrypoint.s…"   catalog-service         36 seconds ago   Up 21 seconds (healthy)     127.0.0.1:18082->3000/tcp
+nevaro-u-prueba-20261023-frontend-1                nevaro-u-prueba-20261023-frontend:local                                             "docker-entrypoint.s…"   frontend                36 seconds ago   Up 9 seconds (healthy)      127.0.0.1:18080->3003/tcp
+nevaro-u-prueba-20261023-minio-1                   nevaro-u-prueba-20261023-minio:local                                                "minio server /data …"   minio                   37 seconds ago   Up 29 seconds (healthy)     127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+nevaro-u-prueba-20261023-playback-init-1           nevaro-u-prueba-20261023-playback:local                                             "docker-entrypoint.s…"   playback-init           36 seconds ago   Exited (0) 22 seconds ago   
+nevaro-u-prueba-20261023-playback-mongodb-1        mongo:8.0@sha256:4968f22d0c6c10ef29952f3e807f62872ba22b3312f25803564fbfc08255efc2   "docker-entrypoint.s…"   playback-mongodb        37 seconds ago   Up 30 seconds (healthy)     27017/tcp
+nevaro-u-prueba-20261023-playback-replica-init-1   mongo:8.0@sha256:4968f22d0c6c10ef29952f3e807f62872ba22b3312f25803564fbfc08255efc2   "/bin/bash -ec 'for …"   playback-replica-init   37 seconds ago   Exited (0) 27 seconds ago   
+nevaro-u-prueba-20261023-playback-service-1        nevaro-u-prueba-20261023-playback:local                                             "docker-entrypoint.s…"   playback-service        36 seconds ago   Up 16 seconds (healthy)     127.0.0.1:18083->3002/tcp
+nevaro-u-prueba-20261023-redis-1                   redis:7.4-alpine                                                                    "docker-entrypoint.s…"   redis                   37 seconds ago   Up 29 seconds (healthy)     6379/tcp
+nevaro-u-prueba-20261023-stack-seed-1              nevaro-u-prueba-20261023-playback:local                                             "docker-entrypoint.s…"   stack-seed              36 seconds ago   Exited (0) 9 seconds ago    
+nevaro-u-prueba-20261023-users-migrate-1           nevaro-u-prueba-20261023-users:local                                                "docker-entrypoint.s…"   users-migrate           37 seconds ago   Exited (0) 29 seconds ago   
+nevaro-u-prueba-20261023-users-postgres-1          postgres:17-bookworm                                                                "docker-entrypoint.s…"   users-postgres          37 seconds ago   Up 35 seconds (healthy)     5432/tcp
+nevaro-u-prueba-20261023-users-seed-1              nevaro-u-prueba-20261023-users:local                                                "docker-entrypoint.s…"   users-seed              36 seconds ago   Exited (0) 28 seconds ago   
+nevaro-u-prueba-20261023-users-service-1           nevaro-u-prueba-20261023-users:local                                                "docker-entrypoint.s…"   users-service           37 seconds ago   Up 27 seconds (healthy)     127.0.0.1:18081->3001/tcp
+
+LISTO. Abre el APP_ORIGIN del .env (por defecto http://localhost:8080).
+ADMIN: admin@streaming.local | USER: demo@streaming.local
+La contrasena de ambas cuentas esta en SEED_PASSWORD del .env creado en ESTA computadora.
+No regeneres .env conservando las bases. Para detener: .\DETENER_EN_LA_U.ps1

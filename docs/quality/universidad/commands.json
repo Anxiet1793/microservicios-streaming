@@ -1,0 +1,50 @@
+[
+  {
+    "comando": "docker run --rm --network none <mount-paquete> node:24-<digest> node scripts/setup-stack.mjs",
+    "inicio_utc": "2026-10-24T00:51:51.309321+00:00",
+    "duracion_s": 0.547,
+    "exitCode": 0,
+    "log": "setup-container.log",
+    "sha256_log": "32d2955c1684c284ba8a042a138231766c666f4cae7c52c565eab2b262ee14bb"
+  },
+  {
+    "comando": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\Administrador\\Desktop\\microservicios streaming\\.verification\\u\\prueba\\NEVARO_UNIVERSIDAD\\INICIAR_EN_LA_U.ps1",
+    "inicio_utc": "2026-10-24T00:51:51.869981+00:00",
+    "duracion_s": 57.047,
+    "exitCode": 0,
+    "log": "arranque-powershell.log",
+    "sha256_log": "56480411487c6ef0d8fdebd33796895d22350ab598437f442dbe89f1b25d15cc"
+  },
+  {
+    "comando": "docker compose -f docker-compose.yml -f docker-compose.universidad.yml run --rm --no-deps stack-seed node /stack-scripts/import-demo-catalog.mjs",
+    "inicio_utc": "2026-10-24T00:52:48.932786+00:00",
+    "duracion_s": 1.282,
+    "exitCode": 0,
+    "log": "import-idempotente.log",
+    "sha256_log": "0cfe632628297f454d6a768bba9a46060df0895eff3d85a7cfb9cdbd7ff26a9a"
+  },
+  {
+    "comando": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\Administrador\\Desktop\\microservicios streaming\\.verification\\u\\prueba\\NEVARO_UNIVERSIDAD\\VERIFICAR_EN_LA_U.ps1",
+    "inicio_utc": "2026-10-24T00:54:21.187441+00:00",
+    "duracion_s": 1.797,
+    "exitCode": 0,
+    "log": "verificar-powershell.log",
+    "sha256_log": "fc02f80e061a0b5cd3835331a6bc7de9529ac5c9acc19abb3189db07622e7c67"
+  },
+  {
+    "comando": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\Administrador\\Desktop\\microservicios streaming\\.verification\\u\\prueba\\NEVARO_UNIVERSIDAD\\DETENER_EN_LA_U.ps1",
+    "inicio_utc": "2026-10-24T00:54:23.234783+00:00",
+    "duracion_s": 5.656,
+    "exitCode": 0,
+    "log": "detener-powershell.log",
+    "sha256_log": "30e256453a4d186c07b6b4df290deb8a634fb49d229276140d4b4c34181fdf89"
+  },
+  {
+    "comando": "docker volume rm nevaro-u-prueba-20261023_catalog-mongodb-data nevaro-u-prueba-20261023_minio-data nevaro-u-prueba-20261023_playback-mongodb-data nevaro-u-prueba-20261023_redis-data nevaro-u-prueba-20261023_seed-state nevaro-u-prueba-20261023_users-postgres-data",
+    "inicio_utc": "2026-10-24T00:54:29.139280+00:00",
+    "duracion_s": 0.266,
+    "exitCode": 0,
+    "log": "limpieza-volumenes-propios.log",
+    "sha256_log": "5b7eba92ea873f3d98c5319275a4c6688da121dcd8a25504ab5cdb6d049f451b"
+  }
+]

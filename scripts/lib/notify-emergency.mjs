@@ -1,84 +1,75 @@
-import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { unlinkSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import {
+  enqueueKurakaEmail,
+  kurakaMailConfig,
+  mailIdPattern,
+  prepareKurakaEmail,
+} from "./kuraka-mail.mjs";
 
-export function buildEmergencyMessage(user, subject, { html, text }) {
-  if (/[\r\n]/.test(subject)) throw new Error("Asunto de correo inválido");
-  const boundary = `nevaro-${randomUUID()}`;
-  const mimePart = (type, content) => [
-    `--${boundary}`,
-    `Content-Type: ${type}; charset=UTF-8`,
-    "Content-Transfer-Encoding: base64",
-    "",
-    Buffer.from(content)
-      .toString("base64")
-      .match(/.{1,76}/g)
-      .join("\r\n"),
-  ];
-  return [
-    `From: ${user}`,
-    `To: ${user}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Subject: ${subject}`,
-    "MIME-Version: 1.0",
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    "",
-    ...mimePart("text/plain", text),
-    ...mimePart("text/html", html),
-    `--${boundary}--`,
-    "",
-  ].join("\r\n");
+const jsonFile = (folder, name) => new URL(`${name}.json`, folder);
+
+async function readRecord(file) {
+  const text = await readFile(file, "utf8").catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  return text === null ? null : JSON.parse(text);
 }
 
-export function notifyEmergency(folder, subject, message, env = process.env) {
-  const user = env.NEVARO_DRILL_SMTP_USER;
-  const password = env.NEVARO_DRILL_SMTP_APP_PASSWORD?.replaceAll(" ", "");
-  if (!user && !password) return "sin configurar";
-  if (!/^[\w.+-]+@gmail\.com$/i.test(user ?? "") || !/^[a-z0-9]{16}$/i.test(password ?? ""))
-    throw new Error("Configuración SMTP del simulacro incompleta o inválida");
+async function submit(folder, config, request, transport) {
+  const receiptFile = jsonFile(folder, "kuraka-mail-acuse");
+  const receipt = await enqueueKurakaEmail(config, request.key, request.payload, transport);
+  const tempFile = jsonFile(folder, `kuraka-mail-acuse-${randomUUID()}.tmp`);
+  try {
+    await writeFile(tempFile, JSON.stringify(receipt) + "\n", {
+      flag: "wx",
+      mode: 0o600,
+      flush: true,
+    });
+    await rename(tempFile, receiptFile);
+  } finally {
+    await rm(tempFile, { force: true });
+  }
+  return receipt;
+}
 
-  const messageFile = fileURLToPath(new URL("mensaje-temporal.eml", folder));
-  writeFileSync(messageFile, buildEmergencyMessage(user, subject, message), {
+export async function notifyEmergency(
+  folder,
+  runId,
+  subject,
+  message,
+  { env = process.env, ...transport } = {},
+) {
+  const recipient = env.KURAKA_MAIL_RECIPIENT?.trim() || env.KURAKA_MAIL_TEST_RECIPIENT?.trim();
+  if (!recipient && !env.KURAKA_MAIL_BASE_URL && !env.KURAKA_MAIL_TOKEN) return null;
+  const config = kurakaMailConfig(env);
+  if (!mailIdPattern.test(runId)) throw new Error("Identificador de simulacro inválido.");
+  const request = {
+    key: runId,
+    origin: config.origin,
+    createdAt: Date.now(),
+    payload: prepareKurakaEmail({ recipient, subject, content: message.text, html: message.html }),
+  };
+  await writeFile(jsonFile(folder, "kuraka-mail-solicitud"), JSON.stringify(request) + "\n", {
     flag: "wx",
     mode: 0o600,
+    flush: true,
   });
-  try {
-    const curlEnv = Object.fromEntries(
-      Object.entries(process.env).filter(([name]) => !name.startsWith("NEVARO_DRILL_")),
-    );
-    const result = spawnSync(
-      "curl",
-      [
-        "-q",
-        "--config",
-        "-",
-        "--silent",
-        "--max-time",
-        "20",
-        "--url",
-        "smtps://smtp.gmail.com:465",
-        "--mail-from",
-        user,
-        "--mail-rcpt",
-        user,
-        "--upload-file",
-        messageFile,
-      ],
-      {
-        env: curlEnv,
-        input: `user = "${user}:${password}"\n`,
-        stdio: ["pipe", "ignore", "ignore"],
-        timeout: 22000,
-        windowsHide: true,
-      },
-    );
-    if ([5, 6, 7].includes(result.status))
-      throw new Error("No se pudo conectar con Gmail por SMTP");
-    if (result.status === 67) throw new Error("Gmail rechazó las credenciales SMTP");
-    if (result.status !== 0) throw new Error("Gmail no confirmó la entrega por SMTP");
-    return "aceptado por Gmail";
-  } finally {
-    unlinkSync(messageFile);
-  }
+  return submit(folder, config, request, transport);
+}
+
+export async function retryEmergencyEmail(folder, runId, { env = process.env, ...transport } = {}) {
+  const config = kurakaMailConfig(env);
+  const request = await readRecord(jsonFile(folder, "kuraka-mail-solicitud"));
+  if (!mailIdPattern.test(runId) || request?.key !== runId || request.origin !== config.origin)
+    throw new Error("No hay una solicitud guardada para este simulacro y entorno de Kuraka Mail.");
+  const previous = await readRecord(jsonFile(folder, "kuraka-mail-acuse"));
+  if (previous) return previous;
+  if (
+    !Number.isFinite(request.createdAt) ||
+    Date.now() - request.createdAt >= 30 * 24 * 60 * 60 * 1000
+  )
+    throw new Error("Terminó la ventana de idempotencia de Kuraka Mail para esta solicitud.");
+  return submit(folder, config, request, transport);
 }

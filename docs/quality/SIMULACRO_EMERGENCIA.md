@@ -27,15 +27,24 @@ Cada ejecución guarda el informe en `.verification/emergency/<id>/informe-simul
 
 El script envía únicamente los datos medidos del simulacro a Gemini y valida el JSON devuelto. Las cifras de la plantilla siempre salen de la evidencia local. El manifiesto usa el análisis validado para el resumen, la causa probable, el impacto y las acciones de contención, verificación, recuperación y seguimiento. Si Gemini no está disponible, el mensaje identifica el resumen de contingencia de NEVARO.
 
-Con acceso a Gmail, el ejecutable envía un mensaje con versiones HTML y texto a la misma cuenta que autentica. Configura las variables en el entorno o en `.env.emergency.local` de la raíz, que Git ignora.
+El ejecutable envía el manifiesto HTML completo como cuerpo del correo y el manifiesto de texto como alternativa. Usa la API privada de Kuraka Mail con soporte para `html`. Configura las variables en el entorno o en `.env.emergency.local` de la raíz, que Git ignora.
 
 | Variable                         | Valor                                            |
 | -------------------------------- | ------------------------------------------------ |
 | `NEVARO_DRILL_GEMINI_API_KEY`    | Clave de la API de Gemini                        |
 | `NEVARO_DRILL_GEMINI_MODEL`      | Modelo opcional. Por defecto, `gemini-3.8-flash` |
-| `NEVARO_DRILL_SMTP_USER`         | Dirección de la cuenta Gmail                     |
-| `NEVARO_DRILL_SMTP_APP_PASSWORD` | Contraseña de aplicación de esa cuenta           |
+| `KURAKA_MAIL_BASE_URL`          | Origen HTTPS privado de Kuraka Mail              |
+| `KURAKA_MAIL_TOKEN`             | Credencial del proyecto con permiso `plain-message` |
+| `KURAKA_MAIL_RECIPIENT`         | Dirección que recibe el aviso. Puede ser tu propio correo |
 
-El envío requiere `curl` con soporte SMTPS y conectividad a Gmail. Consulta la documentación oficial de [Gemini](https://ai.google.dev/gemini-api/docs/structured-output), [SMTP de Gmail](https://knowledge.workspace.google.com/admin/gmail/send-email-from-a-printer-scanner-or-app?hl=es-419) y [contraseñas de aplicación](https://support.google.com/accounts/answer/185833?hl=es).
+`KURAKA_MAIL_TEST_RECIPIENT` sigue funcionando como nombre anterior. Para una CA privada, exporta `NODE_EXTRA_CA_CERTS` en la sesión de PowerShell antes de ejecutar `npm run drill:emergency`. El backend del simulacro requiere acceso de red al origen privado.
 
-El ejecutable guarda el informe inicial antes de llamar a Gemini y el manifiesto antes de contactar con Gmail. Si un proveedor configurado falla, el informe conserva el resultado y el proceso termina con código 1.
+El ejecutable guarda el manifiesto y `kuraka-mail-solicitud.json` antes del primer `POST /v1/emails`. Al recibir `202`, guarda el ID, `status` y `state` en `kuraka-mail-acuse.json`. Un estado `queued` indica registro en cola. `smtp_accepted` indica aceptación por el servidor SMTP. Para confirmar recepción, revisa el buzón.
+
+Si la API no responde después de los reintentos, puedes recuperar la solicitud guardada del mismo simulacro. Usa la misma URL y una credencial del mismo proyecto. El comando conserva el destinatario, el contenido y el UUID del primer intento, y muestra el acuse existente si ya fue guardado.
+
+```powershell
+npm run drill:emergency -- --reintentar-correo $idDelSimulacro
+```
+
+El modo local genera el informe y el manifiesto cuando las tres variables de Kuraka Mail están vacías. Una configuración incompleta o un fallo del proveedor dejan el informe disponible y el proceso devuelve código 1.

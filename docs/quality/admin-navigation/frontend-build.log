@@ -1,0 +1,118 @@
+ Image nevaro-frontend:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 676B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 153B done
+#4 DONE 0.0s
+
+#5 [dependencies 1/4] FROM docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 16.05kB 0.0s done
+#6 DONE 0.0s
+
+#7 [dependencies 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [dependencies 3/4] COPY package*.json ./
+#8 CACHED
+
+#9 [dependencies 4/4] RUN npm install -g npm@12.2.0 && npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2
+#9 CACHED
+
+#10 [builder 1/2] COPY . .
+#10 DONE 0.1s
+
+#11 [builder 2/2] RUN npm run build
+#11 0.222 npm notice run nevaro-frontend@0.1.0 build
+#11 0.222 npm notice run next build
+#11 0.516 ▲ Next.js 16.4.2 (Turbopack)
+#11 0.547 ✓ Running next.config.ts took 30ms
+#11 0.561 
+#11 0.586   Creating an optimized production build ...
+#11 3.390 ✓ Compiled successfully in 2.8s
+#11 3.392   Running TypeScript ...
+#11 7.206   Finished TypeScript in 3.8s ...
+#11 7.209   Collecting page data using 15 workers ...
+#11 8.563   Generating static pages using 15 workers (0/17) ...
+#11 8.739   Generating static pages using 15 workers (4/17) 
+#11 8.805   Generating static pages using 15 workers (8/17) 
+#11 8.895   Generating static pages using 15 workers (12/17) 
+#11 8.917 ✓ Generating static pages using 15 workers (17/17) in 354ms
+#11 8.923   Finalizing page optimization ...
+#11 9.152 
+#11 9.154 Route (app)
+#11 9.154 ┌ ƒ /
+#11 9.154 ├ ○ /_not-found
+#11 9.154 ├ ƒ /admin
+#11 9.154 ├ ƒ /admin/content
+#11 9.154 ├ ƒ /admin/content/[tituloId]
+#11 9.154 ├ ƒ /admin/upload
+#11 9.154 ├ ƒ /api/bff/[...path]
+#11 9.154 ├ ƒ /continue-watching
+#11 9.154 ├ ƒ /explore
+#11 9.154 ├ ƒ /history
+#11 9.154 ├ ƒ /home
+#11 9.154 ├ ○ /icon.svg
+#11 9.154 ├ ƒ /login
+#11 9.154 ├ ƒ /my-list
+#11 9.154 ├ ƒ /preferences
+#11 9.154 ├ ƒ /profile
+#11 9.154 ├ ƒ /register
+#11 9.154 ├ ƒ /search
+#11 9.154 ├ ƒ /title/[tituloId]
+#11 9.154 └ ƒ /watch/[tituloId]
+#11 9.154 
+#11 9.154 
+#11 9.154 ƒ Proxy (Middleware)
+#11 9.154 
+#11 9.154 ○  (Static)   prerendered as static content
+#11 9.154 ƒ  (Dynamic)  server-rendered on demand
+#11 9.154 
+#11 DONE 9.3s
+
+#7 [dependencies 2/4] WORKDIR /app
+#7 CACHED
+
+#12 [stage-2 3/6] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#12 DONE 0.2s
+
+#13 [stage-2 4/6] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#13 DONE 0.1s
+
+#14 [stage-2 5/6] COPY --from=builder --chown=node:node /app/public ./public
+#14 DONE 0.1s
+
+#15 [stage-2 6/6] COPY --from=builder --chown=node:node /app/docs/licenses ./licenses
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 1.1s done
+#16 exporting manifest sha256:9d3a45e6591e7e5be47c5c484d64bdad4d6ee35a0d722bed3ff986984a3450c6 0.0s done
+#16 exporting config sha256:df4acc0e58456139b75d8a5600b5c14f037ea0f52f1a70a1d4154d79ee1bc851 0.0s done
+#16 exporting attestation manifest sha256:4c06203d262601245f1333bf0b7e2201425ee9068f215068ecef42c1df9aa627 0.0s done
+#16 exporting manifest list sha256:fbf346927c524f336676268eb088ab36cfbd0b13609eb0a3e60dfdba42616c90 0.0s done
+#16 naming to docker.io/library/nevaro-frontend:local done
+#16 unpacking to docker.io/library/nevaro-frontend:local
+#16 unpacking to docker.io/library/nevaro-frontend:local 0.4s done
+#16 DONE 1.6s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image nevaro-frontend:local Built 
+ Container nevaro-frontend-1 Recreate 
+ Container nevaro-frontend-1 Recreated 
+ Container nevaro-frontend-1 Starting 
+ Container nevaro-frontend-1 Started 
